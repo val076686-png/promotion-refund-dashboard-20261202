@@ -1,0 +1,594 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta name="robots" content="noindex"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>推广线退费复盘看板 · 跨期</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+font-size:14px;color:#243247;line-height:1.65;background:#EFF3F8;-webkit-font-smoothing:antialiased}
+.page{max-width:1120px;margin:0 auto;padding:26px 22px 46px}
+.hero{background:linear-gradient(118deg,#10243C 0%,#1B3D63 52%,#24507F 100%);border-radius:16px;
+padding:26px 30px;color:#fff;position:relative;overflow:hidden;box-shadow:0 10px 30px -14px rgba(16,36,60,.55)}
+.hero:after{content:"";position:absolute;right:-70px;top:-90px;width:300px;height:300px;border-radius:50%;
+background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 70%)}
+.eyebrow{font-size:12px;letter-spacing:2.4px;color:#8FB4DE;font-weight:600;margin-bottom:8px}
+.hero h1{font-size:25px;font-weight:700;letter-spacing:.4px}
+.hero .sub{margin-top:9px;font-size:12.8px;color:#C2D6EE}
+.hero .sub i{font-style:normal;color:#fff;font-weight:600}
+.pill{display:inline-block;margin-top:14px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);
+border-radius:999px;padding:5px 14px;font-size:12.5px;color:#EAF2FB}
+.verdict{margin:16px 0 20px;background:#fff;border:1px solid #E3EAF3;border-left:4px solid #2563EB;
+border-radius:12px;padding:15px 20px;font-size:14.5px;box-shadow:0 2px 10px -6px rgba(16,36,60,.16)}
+.verdict b{color:#1D4ED8}.verdict .vt{font-size:12px;letter-spacing:1.5px;color:#2563EB;font-weight:700;display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px}
+.kpi{background:#fff;border:1px solid #E5EBF3;border-radius:13px;padding:14px 15px 13px;position:relative;overflow:hidden;
+box-shadow:0 1px 2px rgba(16,36,60,.05),0 8px 18px -14px rgba(16,36,60,.28)}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#2563EB}
+.kpi.warn:before{background:#DC2626}.kpi.ok:before{background:#0E9F6E}
+.kpi .lab{font-size:12px;color:#7C8899;margin-bottom:5px}
+.kpi .val{font-size:25px;font-weight:700;color:#0F2540;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.kpi .val small{font-size:13px;font-weight:600;color:#7C8899}
+.kpi .val.red{color:#DC2626}.kpi .val.green{color:#0B7C56}
+.kpi .sub{font-size:11.5px;color:#93A0B2;margin-top:3px}
+.minibar{height:5px;border-radius:3px;background:#EEF2F7;margin-top:9px;overflow:hidden}
+.minibar i{display:block;height:100%;border-radius:3px;background:#DC2626}
+.card{background:#fff;border:1px solid #E5EBF3;border-radius:14px;padding:20px 22px;margin-bottom:18px;
+box-shadow:0 1px 2px rgba(16,36,60,.04),0 10px 24px -18px rgba(16,36,60,.30)}
+.ct{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.ct .no{width:21px;height:21px;border-radius:6px;background:#2563EB;color:#fff;font-size:11.5px;font-weight:700;
+display:flex;align-items:center;justify-content:center}
+.ct h2{font-size:15.5px;font-weight:700;color:#0F2540}
+.ct .hint{font-size:11.5px;color:#93A0B2;margin-left:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:18px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:11.5px;font-weight:700;color:#6B7787;letter-spacing:.6px;text-align:left;padding:0 10px 8px;border-bottom:1.5px solid #E5EBF3;white-space:nowrap}
+th.r,td.r{text-align:right}
+td.nw{white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid #F0F4F9;font-variant-numeric:tabular-nums;vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.b{font-weight:700;color:#0F2540}td.red{color:#DC2626;font-weight:700}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;vertical-align:1px}
+.sub-t{font-size:13px;font-weight:700;color:#37475C;margin:0 0 10px}
+.mini{font-size:11.8px;color:#8C99AB;margin-top:8px;line-height:1.6}
+.tstrip{display:flex;gap:11px;flex-wrap:wrap;margin-bottom:18px}
+.tstrip .ti{flex:1 1 150px;background:#F7FAFE;border:1px solid #E7EFFA;border-radius:11px;padding:10px 13px}
+.tstrip .ti b{font-size:20px;font-weight:700;color:#0F2540;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+.tstrip .ti b small{font-size:12px;font-weight:600;color:#93A0B2;letter-spacing:0}
+.tstrip .ti span{display:block;font-size:11.2px;color:#8C99AB;margin-top:2px}
+.tstrip .ti.hot{background:#FFF7F5;border-color:#F8DCD5}
+.tstrip .ti.hot b{color:#DC2626}
+.lgd{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:11.2px;color:#7C8899}
+.lgd i{display:inline-block;width:9px;height:9px;border-radius:2.5px;margin-right:5px;vertical-align:0}
+.coh-t{font-size:13px;font-weight:700;margin:16px 0 8px;padding-left:10px;border-left:3px solid #2563EB}
+.rf{border:1px solid #F3D9D6;background:linear-gradient(180deg,#FFF8F7,#fff);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.rf-h{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.rf-n{font-size:14.5px;font-weight:700;color:#0F2540}
+.tag{font-size:11px;padding:2px 8px;border-radius:5px;background:#E8F1FF;color:#1D4ED8;font-weight:600}
+.tag.g{background:#E6F6F0;color:#0B7C56}.tag.warn{background:#FDE8E8;color:#DC2626;font-weight:700}
+.rf-t{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.rf-p em{font-style:normal;font-size:11.5px;color:#8C99AB;display:block}
+.rf-p b{font-size:13.5px;color:#0F2540;font-variant-numeric:tabular-nums}
+.rf-arrow{position:relative;flex:1;min-width:100px;height:22px}
+.rf-arrow i{position:absolute;left:0;right:0;top:11px;height:2px;background:linear-gradient(90deg,#F0B4AE,#DC2626)}
+.rf-arrow span{position:absolute;left:0;top:-9px;font-size:11.5px;color:#DC2626;font-weight:700}
+.rf-amt{margin-left:auto;font-size:17px;font-weight:700;color:#0F2540;font-variant-numeric:tabular-nums}
+.rf-amt.red{color:#DC2626}.rf-amt small{font-size:11px;color:#93A0B2;font-weight:500}
+.rf-r{font-size:12.3px;color:#5B6779;background:#fff;border-left:3px solid #DC2626;padding:8px 13px;border-radius:0 8px 8px 0}
+.find{background:#F6F9FC;border:1px solid #E5EBF3;border-radius:11px;padding:14px 18px}
+.find li{list-style:none;display:flex;gap:9px;font-size:13.2px;color:#33445A;margin:8px 0;line-height:1.65}
+.find li:before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:#2563EB;margin-top:8px}
+.find li b{color:#0F2540}
+.foot{background:#fff;border:1px dashed #D9E1EC;border-radius:13px;padding:16px 20px}
+.foot h4{font-size:12.5px;color:#6B7787;letter-spacing:1px;margin-bottom:8px}
+.foot li{list-style:none;font-size:12.3px;color:#6B7787;margin:5px 0;padding-left:14px;position:relative}
+.foot li:before{content:"·";position:absolute;left:3px;color:#A9B5C6;font-weight:700}
+@media (max-width:960px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2,.grid3{grid-template-columns:1fr}}
+@media print{@page{size:A4;margin:9mm}body{background:#fff;font-size:10.5px}
+.page{max-width:none;padding:0}.card,.kpi,.hero,.verdict{box-shadow:none;break-inside:avoid}
+.kpis{grid-template-columns:repeat(6,1fr)}.grid2,.grid3{grid-template-columns:1fr 1fr}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><div class="page">
+
+<div class="hero">
+  <div class="eyebrow">推广线 · 退费专项复盘 · 跨期总览</div>
+  <h1>从0到1推广实战陪跑营 · 退费看板</h1>
+  <div class="sub">期次：<i>1026期 → 1130期（6 期）</i>　·　带班助教 <i>古柏 / 李丽霞 / 张鹏飞 / 万家豪 / 王思娅</i></div>
+  <div class="sub">数据截至 <i>2026-12-02 14:30</i>　·　合计 <i>317</i> 名报名学员、<i>25</i> 笔退费</div>
+  <div class="pill">退费金额口径已切换为真实退费金额（退费明细新增列）</div>
+</div>
+
+<div class="verdict"><span class="vt">一句话结论</span>6 期合计 <b>317 人报名、25 笔退费（7.9%）</b>，退费金额 ¥64,152.82。退费率最高为 <b>1116期 18.2%</b>（6/33），成熟期次中最低为 1109期 4.1%。25 笔中 <b>15 笔在开班前流失</b>、10 笔在开班后，中位间隔 2.0 天。最新 1130期 开课仅 2 天，3.3% 只反映承接期。⚠ 另有 <b>5 笔以投诉/第三方渠道施压</b>，其中内容实质质疑 2 笔。</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="lab">总报名学员</div><div class="val">317</div>
+    <div class="sub">1026期 72 · 1102期 65 · 1109期 49 · 1116期 33 · 1123期 37 · 1130期 61</div></div>
+  <div class="kpi warn"><div class="lab">退费笔数</div><div class="val red">25</div>
+    <div class="sub">1026期 6 · 1102期 5 · 1109期 2 · 1116期 6 · 1123期 4 · 1130期 2</div></div>
+  <div class="kpi warn"><div class="lab">总退费率</div><div class="val red">7.9<small>%</small></div>
+    <div class="sub">25 / 317 人</div><div class="minibar"><i style="width:63%"></i></div></div>
+  <div class="kpi warn"><div class="lab">退费金额</div><div class="val red"><small style="font-size:16px">¥</small>64,152.82</div>
+    <div class="sub">全部 25 笔已填金额，与源表一致</div></div>
+  <div class="kpi ok"><div class="lab">在读率（进行中）</div><div class="val green">94.3<small>%</small></div>
+    <div class="sub">299 / 317 人</div></div>
+  <div class="kpi"><div class="lab">最新期退费率</div><div class="val">3.3<small>%</small></div>
+    <div class="sub">1130期 · 上期 1123期 10.8%</div></div>
+</div>
+
+<div class="card">
+  <div class="ct"><span class="no">1</span><h2>跨期对比</h2><span class="hint">6 期核心指标并排</span></div>
+  <table>
+    <tr><th>期次 · 助教</th><th class="r">报名</th><th class="r">正价/专享</th><th class="r">退费</th>
+    <th class="r">退费率</th><th class="r">退费金额</th><th class="r">中位间隔</th><th class="r">在读率</th><th class="r">加微率</th></tr>
+    <tr><td class="nw"><span class="dot" style="background:#2563EB"></span><b>1026期</b> · 古柏</td>
+    <td class="r b">72</td>
+    <td class="r">42 / 30</td>
+    <td class="r red b">6</td>
+    <td class="r red b">8.3%</td>
+    <td class="r">¥12,061.7</td>
+    <td class="r nw">8.5 天</td>
+    <td class="r">95.8%</td>
+    <td class="r">98.6%</td></tr><tr><td class="nw"><span class="dot" style="background:#0E9F6E"></span><b>1102期</b> · 李丽霞</td>
+    <td class="r b">65</td>
+    <td class="r">65 / 0</td>
+    <td class="r red b">5</td>
+    <td class="r red b">7.7%</td>
+    <td class="r">¥12,571.12</td>
+    <td class="r nw">2.6 天</td>
+    <td class="r">95.4%</td>
+    <td class="r">—</td></tr><tr><td class="nw"><span class="dot" style="background:#7C3AED"></span><b>1109期</b> · 张鹏飞</td>
+    <td class="r b">49</td>
+    <td class="r">49 / 0</td>
+    <td class="r red b">2</td>
+    <td class="r red b">4.1%</td>
+    <td class="r">¥5,960</td>
+    <td class="r nw">9.6 天</td>
+    <td class="r">98.0%</td>
+    <td class="r">—</td></tr><tr><td class="nw"><span class="dot" style="background:#DB2777"></span><b>1116期</b> · 万家豪</td>
+    <td class="r b">33</td>
+    <td class="r">33 / 0</td>
+    <td class="r red b">6</td>
+    <td class="r red b">18.2%</td>
+    <td class="r">¥17,080</td>
+    <td class="r nw">0.1 天</td>
+    <td class="r">81.8%</td>
+    <td class="r">90.9%</td></tr><tr><td class="nw"><span class="dot" style="background:#D97706"></span><b>1123期</b> · 古柏</td>
+    <td class="r b">37</td>
+    <td class="r">37 / 0</td>
+    <td class="r red b">4</td>
+    <td class="r red b">10.8%</td>
+    <td class="r">¥11,120</td>
+    <td class="r nw">2.0 天</td>
+    <td class="r">89.2%</td>
+    <td class="r">91.9%</td></tr><tr><td class="nw"><span class="dot" style="background:#0891B2"></span><b>1130期</b> · 王思娅</td>
+    <td class="r b">61</td>
+    <td class="r">61 / 0</td>
+    <td class="r red b">2</td>
+    <td class="r red b">3.3%</td>
+    <td class="r">¥5,360</td>
+    <td class="r nw">0.1 天</td>
+    <td class="r">98.4%</td>
+    <td class="r">98.4%</td></tr>
+  </table>
+  <div class="grid2" style="margin-top:18px;align-items:center">
+    <div><div class="sub-t">退费率对比</div><svg viewBox="0 0 576 226" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><line x1="40" y1="26.0" x2="566" y2="26.0" stroke="#E7ECF3"/><text x="33" y="30.0" text-anchor="end" font-size="10" fill="#9AA6B8">24%</text><line x1="40" y1="65.5" x2="566" y2="65.5" stroke="#E7ECF3"/><text x="33" y="69.5" text-anchor="end" font-size="10" fill="#9AA6B8">18%</text><line x1="40" y1="105.0" x2="566" y2="105.0" stroke="#E7ECF3"/><text x="33" y="109.0" text-anchor="end" font-size="10" fill="#9AA6B8">12%</text><line x1="40" y1="144.5" x2="566" y2="144.5" stroke="#E7ECF3"/><text x="33" y="148.5" text-anchor="end" font-size="10" fill="#9AA6B8">6%</text><line x1="40" y1="184.0" x2="566" y2="184.0" stroke="#E7ECF3"/><text x="33" y="188.0" text-anchor="end" font-size="10" fill="#9AA6B8">0%</text><rect x="64" y="128.3" width="39.15" height="55.7" rx="6" fill="#2563EB"/><text x="84" y="120.3" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2540">8.3%</text><text x="84" y="102.3" text-anchor="middle" font-size="10.5" fill="#93A0B2">6/72</text><text x="84" y="200" text-anchor="middle" font-size="11.5" font-weight="600" fill="#556">1026期</text><text x="84" y="213" text-anchor="middle" font-size="10.5" fill="#93A0B2">古柏</text><rect x="151" y="132.6" width="39.15" height="51.4" rx="6" fill="#0E9F6E"/><text x="170" y="124.6" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2540">7.7%</text><text x="170" y="106.6" text-anchor="middle" font-size="10.5" fill="#93A0B2">5/65</text><text x="170" y="200" text-anchor="middle" font-size="11.5" font-weight="600" fill="#556">1102期</text><text x="170" y="213" text-anchor="middle" font-size="10.5" fill="#93A0B2">李丽霞</text><rect x="238" y="156.7" width="39.15" height="27.3" rx="6" fill="#7C3AED"/><text x="258" y="148.7" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2540">4.1%</text><text x="258" y="130.7" text-anchor="middle" font-size="10.5" fill="#93A0B2">2/49</text><text x="258" y="200" text-anchor="middle" font-size="11.5" font-weight="600" fill="#556">1109期</text><text x="258" y="213" text-anchor="middle" font-size="10.5" fill="#93A0B2">张鹏飞</text><rect x="325" y="62.5" width="39.15" height="121.5" rx="6" fill="#DB2777"/><text x="344" y="54.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2540">18.2%</text><text x="344" y="36.5" text-anchor="middle" font-size="10.5" fill="#93A0B2">6/33</text><text x="344" y="200" text-anchor="middle" font-size="11.5" font-weight="600" fill="#556">1116期</text><text x="344" y="213" text-anchor="middle" font-size="10.5" fill="#93A0B2">万家豪</text><rect x="412" y="111.7" width="39.15" height="72.3" rx="6" fill="#D97706"/><text x="432" y="103.7" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2540">10.8%</text><text x="432" y="85.7" text-anchor="middle" font-size="10.5" fill="#93A0B2">4/37</text><text x="432" y="200" text-anchor="middle" font-size="11.5" font-weight="600" fill="#556">1123期</text><text x="432" y="213" text-anchor="middle" font-size="10.5" fill="#93A0B2">古柏</text><rect x="499" y="162.1" width="39.15" height="21.9" rx="6" fill="#0891B2"/><text x="518" y="154.1" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2540">3.3%</text><text x="518" y="136.1" text-anchor="middle" font-size="10.5" fill="#93A0B2">2/61</text><text x="518" y="200" text-anchor="middle" font-size="11.5" font-weight="600" fill="#556">1130期</text><text x="518" y="213" text-anchor="middle" font-size="10.5" fill="#93A0B2">王思娅</text></svg></div>
+    <div class="mini" style="align-self:center">1130期 开课仅 <b>2 天</b>，退费率只反映<b>承接期</b>，开课后退费尚未发生；成熟期次中位间隔 2.0 天，两者不直接可比。1109期 为成熟期次中最低（4.1%）。</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="ct"><span class="no">2</span><h2>退费原因分类</h2><span class="hint">25 笔 · 按退费原因文本自动归类</span></div>
+  <svg viewBox="0 0 560 188" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><text x="160" y="18" text-anchor="end" font-size="12" fill="#0F2540">不感兴趣/不合适</text><rect x="170" y="6.5" width="304" height="15" rx="5" fill="#F1F4F9"/><rect x="170" y="6.5" width="304.0" height="15" rx="5" fill="#DC2626"/><text x="482.0" y="18" font-size="11" font-weight="600" fill="#0F2540">7 笔</text><text x="558" y="18" text-anchor="end" font-size="10.5" fill="#93A0B2">¥18,943.8</text><text x="160" y="44" text-anchor="end" font-size="12" fill="#0F2540">时间/个人原因</text><rect x="170" y="32.5" width="304" height="15" rx="5" fill="#F1F4F9"/><rect x="170" y="32.5" width="260.6" height="15" rx="5" fill="#DC2626"/><text x="438.6" y="44" font-size="11" font-weight="600" fill="#0F2540">6 笔</text><text x="558" y="44" text-anchor="end" font-size="10.5" fill="#93A0B2">¥13,551.12</text><text x="160" y="70" text-anchor="end" font-size="12" fill="#0F2540">经济压力</text><rect x="170" y="58.5" width="304" height="15" rx="5" fill="#F1F4F9"/><rect x="170" y="58.5" width="217.1" height="15" rx="5" fill="#DC2626"/><text x="395.1" y="70" font-size="11" font-weight="600" fill="#0F2540">5 笔</text><text x="558" y="70" text-anchor="end" font-size="10.5" fill="#93A0B2">¥12,824.3</text><text x="160" y="96" text-anchor="end" font-size="12" fill="#0F2540">家庭因素</text><rect x="170" y="84.5" width="304" height="15" rx="5" fill="#F1F4F9"/><rect x="170" y="84.5" width="130.3" height="15" rx="5" fill="#DC2626"/><text x="308.3" y="96" font-size="11" font-weight="600" fill="#0F2540">3 笔</text><text x="558" y="96" text-anchor="end" font-size="10.5" fill="#93A0B2">¥7,540</text><text x="160" y="122" text-anchor="end" font-size="12" fill="#0F2540">内容质疑/宣传不符</text><rect x="170" y="110.5" width="304" height="15" rx="5" fill="#F1F4F9"/><rect x="170" y="110.5" width="86.9" height="15" rx="5" fill="#DC2626"/><text x="264.9" y="122" font-size="11" font-weight="600" fill="#0F2540">2 笔</text><text x="558" y="122" text-anchor="end" font-size="10.5" fill="#93A0B2">¥5,333.6</text><text x="160" y="148" text-anchor="end" font-size="12" fill="#0F2540">未承接/失联</text><rect x="170" y="136.5" width="304" height="15" rx="5" fill="#F1F4F9"/><rect x="170" y="136.5" width="43.4" height="15" rx="5" fill="#DC2626"/><text x="221.4" y="148" font-size="11" font-weight="600" fill="#0F2540">1 笔</text><text x="558" y="148" text-anchor="end" font-size="10.5" fill="#93A0B2">¥2,980</text><text x="160" y="174" text-anchor="end" font-size="12" fill="#0F2540">其他</text><rect x="170" y="162.5" width="304" height="15" rx="5" fill="#F1F4F9"/><rect x="170" y="162.5" width="43.4" height="15" rx="5" fill="#DC2626"/><text x="221.4" y="174" font-size="11" font-weight="600" fill="#0F2540">1 笔</text><text x="558" y="174" text-anchor="end" font-size="10.5" fill="#93A0B2">¥2,980</text></svg>
+  <div class="mini">口径：一条退费只归一类（按关键词优先级：内容质疑 &gt; 未承接 &gt; 家庭 &gt; 经济 &gt; 不感兴趣 &gt; 时间个人）。<b>「投诉 / 12315」是施压手段，不计入退费原因</b>，另作风险标记；全期共 5 笔带此标记，其中内容实质质疑 2 笔（退费明细卡片上有 ⚠ 标记）。</div>
+</div>
+
+<div class="card">
+  <div class="ct"><span class="no">3</span><h2>按提退时点复盘</h2><span class="hint">25 笔 · 从报名到提退隔了多久</span></div>
+  <div class="tstrip">
+    <div class="ti hot"><b>12<small>/25</small></b><span>当天报名、当天提退</span></div>
+    <div class="ti hot"><b>14<small>/23</small></b><span>21 点后提退</span></div>
+    <div class="ti"><b>15<small>/25</small></b><span>开班前提退</span></div>
+    <div class="ti"><b>8.1<small> 天</small></b><span>1026期 中位（最慢）</span></div>
+    <div class="ti"><b>0.1<small> 天</small></b><span>1130期 中位（最快）</span></div>
+  </div>
+  <div class="grid2">
+    <div>
+      <div class="sub-t">报名 → 提退 间隔分档（按期次占比）</div>
+      <svg viewBox="0 0 512 196" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><text x="0" y="17" font-size="11.5" font-weight="600" fill="#37475C">1026期</text><rect x="62" y="4" width="200" height="18" rx="4" fill="#F0F4F9"/><rect x="62.0" y="4" width="66.7" height="18" fill="#F59E0B"/><text x="95.3" y="17" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">2</text><rect x="128.7" y="4" width="100.0" height="18" fill="#60A5FA"/><text x="178.7" y="17" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">3</text><rect x="228.7" y="4" width="33.3" height="18" fill="#9AA6B8"/><text x="245.3" y="17" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text><text x="271" y="17" font-size="10.8" fill="#7C8899">n=6 · 中位 <tspan font-weight="700" fill="#0F2540">8.1</tspan> 天</text><text x="0" y="48" font-size="11.5" font-weight="600" fill="#37475C">1102期</text><rect x="62" y="35" width="200" height="18" rx="4" fill="#F0F4F9"/><rect x="62.0" y="35" width="80.0" height="18" fill="#DC2626"/><text x="102.0" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">2</text><rect x="142.0" y="35" width="40.0" height="18" fill="#EA580C"/><text x="162.0" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text><rect x="182.0" y="35" width="40.0" height="18" fill="#60A5FA"/><text x="202.0" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text><rect x="222.0" y="35" width="40.0" height="18" fill="#9AA6B8"/><text x="242.0" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text><text x="271" y="48" font-size="10.8" fill="#7C8899">n=5 · 中位 <tspan font-weight="700" fill="#0F2540">2.6</tspan> 天</text><text x="0" y="79" font-size="11.5" font-weight="600" fill="#37475C">1109期</text><rect x="62" y="66" width="200" height="18" rx="4" fill="#F0F4F9"/><rect x="62.0" y="66" width="100.0" height="18" fill="#DC2626"/><text x="112.0" y="79" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text><rect x="162.0" y="66" width="100.0" height="18" fill="#60A5FA"/><text x="212.0" y="79" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text><text x="271" y="79" font-size="10.8" fill="#7C8899">n=2 · 中位 <tspan font-weight="700" fill="#0F2540">4.8</tspan> 天</text><text x="0" y="110" font-size="11.5" font-weight="600" fill="#37475C">1116期</text><rect x="62" y="97" width="200" height="18" rx="4" fill="#F0F4F9"/><rect x="62.0" y="97" width="166.7" height="18" fill="#DC2626"/><text x="145.3" y="110" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">5</text><rect x="228.7" y="97" width="33.3" height="18" fill="#60A5FA"/><text x="245.3" y="110" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text><text x="271" y="110" font-size="10.8" fill="#7C8899">n=6 · 中位 <tspan font-weight="700" fill="#0F2540">0.1</tspan> 天</text><text x="0" y="141" font-size="11.5" font-weight="600" fill="#37475C">1123期</text><rect x="62" y="128" width="200" height="18" rx="4" fill="#F0F4F9"/><rect x="62.0" y="128" width="100.0" height="18" fill="#DC2626"/><text x="112.0" y="141" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">2</text><rect x="162.0" y="128" width="50.0" height="18" fill="#EA580C"/><text x="187.0" y="141" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text><rect x="212.0" y="128" width="50.0" height="18" fill="#F59E0B"/><text x="237.0" y="141" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text><text x="271" y="141" font-size="10.8" fill="#7C8899">n=4 · 中位 <tspan font-weight="700" fill="#0F2540">1.0</tspan> 天</text><text x="0" y="172" font-size="11.5" font-weight="600" fill="#37475C">1130期</text><rect x="62" y="159" width="200" height="18" rx="4" fill="#F0F4F9"/><rect x="62.0" y="159" width="200.0" height="18" fill="#DC2626"/><text x="162.0" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">2</text><text x="271" y="172" font-size="10.8" fill="#7C8899">n=2 · 中位 <tspan font-weight="700" fill="#0F2540">0.1</tspan> 天</text></svg>
+      <div class="lgd"><span><i style="background:#DC2626"></i>当天 &lt;24h</span><span><i style="background:#EA580C"></i>1–3 天</span><span><i style="background:#F59E0B"></i>3–7 天</span><span><i style="background:#60A5FA"></i>7–14 天</span><span><i style="background:#9AA6B8"></i>&gt;14 天</span></div>
+    </div>
+    <div>
+      <div class="sub-t">提退发生在几点（24 小时分布）</div>
+      <svg viewBox="0 0 470 182" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><rect x="403.8" y="18" width="56.2" height="134" fill="#FEF2F0" rx="4"/><rect x="13.6" y="150.5" width="11.6" height="1.5" fill="#E7ECF3"/><rect x="32.3" y="150.5" width="11.6" height="1.5" fill="#E7ECF3"/><rect x="51.1" y="150.5" width="11.6" height="1.5" fill="#E7ECF3"/><rect x="69.8" y="150.5" width="11.6" height="1.5" fill="#E7ECF3"/><rect x="88.6" y="150.5" width="11.6" height="1.5" fill="#E7ECF3"/><rect x="107.3" y="150.5" width="11.6" height="1.5" fill="#E7ECF3"/><rect x="126.1" y="150.5" width="11.6" height="1.5" fill="#E7ECF3"/><rect x="144.8" y="150.5" width="11.6" height="1.5" fill="#E7ECF3"/><rect x="163.6" y="150.5" width="11.6" height="1.5" fill="#E7ECF3"/><rect x="182.3" y="103.2" width="11.6" height="48.8" rx="2.5" fill="#2563EB"/><text x="188.1" y="99.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2563EB">3</text><rect x="201.1" y="119.5" width="11.6" height="32.5" rx="2.5" fill="#2563EB"/><text x="206.9" y="115.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2563EB">2</text><rect x="219.8" y="135.8" width="11.6" height="16.2" rx="2.5" fill="#2563EB"/><text x="225.6" y="131.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2563EB">1</text><rect x="238.6" y="119.5" width="11.6" height="32.5" rx="2.5" fill="#2563EB"/><text x="244.4" y="115.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2563EB">2</text><rect x="257.3" y="150.5" width="11.6" height="1.5" fill="#E7ECF3"/><rect x="276.1" y="150.5" width="11.6" height="1.5" fill="#E7ECF3"/><rect x="294.8" y="135.8" width="11.6" height="16.2" rx="2.5" fill="#2563EB"/><text x="300.6" y="131.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2563EB">1</text><rect x="313.6" y="150.5" width="11.6" height="1.5" fill="#E7ECF3"/><rect x="332.3" y="150.5" width="11.6" height="1.5" fill="#E7ECF3"/><rect x="351.1" y="150.5" width="11.6" height="1.5" fill="#E7ECF3"/><rect x="369.8" y="150.5" width="11.6" height="1.5" fill="#E7ECF3"/><rect x="388.6" y="150.5" width="11.6" height="1.5" fill="#E7ECF3"/><rect x="407.3" y="54.5" width="11.6" height="97.5" rx="2.5" fill="#DC2626"/><text x="413.1" y="50.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#DC2626">6</text><rect x="426.1" y="22.0" width="11.6" height="130.0" rx="2.5" fill="#DC2626"/><text x="431.9" y="18.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#DC2626">8</text><rect x="444.8" y="150.5" width="11.6" height="1.5" fill="#E7ECF3"/><line x1="10" y1="152.0" x2="460.0" y2="152.0" stroke="#D6DEE9"/><text x="19.4" y="167" text-anchor="middle" font-size="10" fill="#9AA6B8">0</text><text x="131.9" y="167" text-anchor="middle" font-size="10" fill="#9AA6B8">6</text><text x="244.4" y="167" text-anchor="middle" font-size="10" fill="#9AA6B8">12</text><text x="356.9" y="167" text-anchor="middle" font-size="10" fill="#9AA6B8">18</text><text x="450.6" y="167" text-anchor="middle" font-size="10" fill="#9AA6B8">23</text><text x="422.5" y="180" text-anchor="middle" font-size="10" font-weight="700" fill="#DC2626">夜间 21–24 点</text></svg>
+      <div class="mini">仅统计填了具体时分的 <b>23</b> 笔；1102 期 2 笔只填了日期，已排除，避免被误算成凌晨。</div>
+    </div>
+  </div>
+  <div class="sub-t" style="margin-top:20px">提退时点相对开班日（一个点 = 一笔退费）</div>
+  <svg viewBox="0 0 1068 292" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><line x1="328.4" y1="16" x2="328.4" y2="260" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="3 3"/><text x="328.4" y="11" text-anchor="middle" font-size="10.5" font-weight="700" fill="#DC2626">开班日</text><line x1="98.8" y1="260" x2="98.8" y2="265" stroke="#D6DEE9"/><text x="98.8" y="278" text-anchor="middle" font-size="10" fill="#9AA6B8">D-7</text><line x1="230.0" y1="260" x2="230.0" y2="265" stroke="#D6DEE9"/><text x="230.0" y="278" text-anchor="middle" font-size="10" fill="#9AA6B8">D-3</text><line x1="426.8" y1="260" x2="426.8" y2="265" stroke="#D6DEE9"/><text x="426.8" y="278" text-anchor="middle" font-size="10" fill="#9AA6B8">D+3</text><line x1="558.0" y1="260" x2="558.0" y2="265" stroke="#D6DEE9"/><text x="558.0" y="278" text-anchor="middle" font-size="10" fill="#9AA6B8">D+7</text><line x1="787.6" y1="260" x2="787.6" y2="265" stroke="#D6DEE9"/><text x="787.6" y="278" text-anchor="middle" font-size="10" fill="#9AA6B8">D+14</text><line x1="1017.2" y1="260" x2="1017.2" y2="265" stroke="#D6DEE9"/><text x="1017.2" y="278" text-anchor="middle" font-size="10" fill="#9AA6B8">D+21</text><rect x="66" y="27.0" width="984" height="30" rx="7" fill="#F8FAFC"/><text x="57" y="46.0" text-anchor="end" font-size="11.5" font-weight="600" fill="#37475C">1026期</text><circle cx="131.6" cy="42.0" r="5" fill="#2563EB" stroke="#2563EB" stroke-width="1.6"/><circle cx="230.0" cy="42.0" r="5" fill="#2563EB" stroke="#2563EB" stroke-width="1.6"/><circle cx="394.0" cy="42.0" r="5" fill="#fff" stroke="#2563EB" stroke-width="1.6"/><circle cx="361.2" cy="42.0" r="5" fill="#fff" stroke="#2563EB" stroke-width="1.6"/><circle cx="426.8" cy="42.0" r="5" fill="#fff" stroke="#2563EB" stroke-width="1.6"/><circle cx="558.0" cy="42.0" r="5" fill="#fff" stroke="#2563EB" stroke-width="1.6"/><rect x="66" y="67.0" width="984" height="30" rx="7" fill="#F8FAFC"/><text x="57" y="86.0" text-anchor="end" font-size="11.5" font-weight="600" fill="#37475C">1102期</text><circle cx="131.6" cy="82.0" r="5" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="1.6"/><circle cx="262.8" cy="76.8" r="5" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="1.6"/><circle cx="262.8" cy="87.2" r="5" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="1.6"/><circle cx="886.0" cy="82.0" r="5" fill="#fff" stroke="#0E9F6E" stroke-width="1.6"/><circle cx="656.4" cy="82.0" r="5" fill="#fff" stroke="#0E9F6E" stroke-width="1.6"/><rect x="66" y="107.0" width="984" height="30" rx="7" fill="#F8FAFC"/><text x="57" y="126.0" text-anchor="end" font-size="11.5" font-weight="600" fill="#37475C">1109期</text><circle cx="230.0" cy="122.0" r="5" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/><circle cx="492.4" cy="122.0" r="5" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6"/><rect x="66" y="147.0" width="984" height="30" rx="7" fill="#F8FAFC"/><text x="57" y="166.0" text-anchor="end" font-size="11.5" font-weight="600" fill="#37475C">1116期</text><circle cx="131.6" cy="156.8" r="5" fill="#DB2777" stroke="#DB2777" stroke-width="1.6"/><circle cx="131.6" cy="167.2" r="5" fill="#DB2777" stroke="#DB2777" stroke-width="1.6"/><circle cx="197.2" cy="162.0" r="5" fill="#DB2777" stroke="#DB2777" stroke-width="1.6"/><circle cx="262.8" cy="162.0" r="5" fill="#DB2777" stroke="#DB2777" stroke-width="1.6"/><circle cx="459.6" cy="162.0" r="5" fill="#DB2777" stroke="#DB2777" stroke-width="1.6"/><circle cx="295.6" cy="162.0" r="5" fill="#DB2777" stroke="#DB2777" stroke-width="1.6"/><rect x="66" y="187.0" width="984" height="30" rx="7" fill="#F8FAFC"/><text x="57" y="206.0" text-anchor="end" font-size="11.5" font-weight="600" fill="#37475C">1123期</text><circle cx="164.4" cy="202.0" r="5" fill="#D97706" stroke="#D97706" stroke-width="1.6"/><circle cx="230.0" cy="202.0" r="5" fill="#D97706" stroke="#D97706" stroke-width="1.6"/><circle cx="328.4" cy="202.0" r="5" fill="#D97706" stroke="#D97706" stroke-width="1.6"/><circle cx="361.2" cy="202.0" r="5" fill="#D97706" stroke="#D97706" stroke-width="1.6"/><rect x="66" y="227.0" width="984" height="30" rx="7" fill="#F8FAFC"/><text x="57" y="246.0" text-anchor="end" font-size="11.5" font-weight="600" fill="#37475C">1130期</text><circle cx="131.6" cy="236.8" r="5" fill="#0891B2" stroke="#0891B2" stroke-width="1.6"/><circle cx="131.6" cy="247.2" r="5" fill="#0891B2" stroke="#0891B2" stroke-width="1.6"/></svg>
+  <div class="mini">横轴为相对开班日的天数，红色虚线是开班日。<b>空心点 = 部分退</b>（退费金额小于报名金额），实心点 = 全额退。</div>
+  <div class="mini" style="margin-top:10px">
+    <b style="color:#0F2540">读法：</b>12 笔（48%）当天报名当天就提退，其中 14 笔落在 21 点后，与成交时段完全重合——这是<b>冲动成交后当晚反悔</b>，拦截面在接量首触话术，不在课程。反过来 1026期 中位 8.1 天、最快一笔也在 3.5 天后，属<b>试错型流失</b>，对应导学周的内容预期对齐。两类单子的止损动作完全不同，不该混在一个退费率里看。
+  </div>
+</div>
+
+<div class="card">
+  <div class="ct"><span class="no" style="background:#2563EB">4</span><h2>1026期 · 古柏 专项</h2>
+    <span class="hint">报名 72 · 退费 6 笔（8.3%）</span></div>
+  <div class="grid2">
+    <div>
+      <div class="sub-t">报名节奏</div>
+      <svg viewBox="0 0 760 190" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563EB" stop-opacity=".26"/><stop offset="1" stop-color="#2563EB" stop-opacity="0"/></linearGradient></defs><line x1="30" y1="24.0" x2="746" y2="24.0" stroke="#E7ECF3"/><text x="23" y="28.0" text-anchor="end" font-size="10" fill="#9AA6B8">15</text><line x1="30" y1="58.0" x2="746" y2="58.0" stroke="#E7ECF3"/><text x="23" y="62.0" text-anchor="end" font-size="10" fill="#9AA6B8">11</text><line x1="30" y1="92.0" x2="746" y2="92.0" stroke="#E7ECF3"/><text x="23" y="96.0" text-anchor="end" font-size="10" fill="#9AA6B8">8</text><line x1="30" y1="126.0" x2="746" y2="126.0" stroke="#E7ECF3"/><text x="23" y="130.0" text-anchor="end" font-size="10" fill="#9AA6B8">4</text><line x1="30" y1="160.0" x2="746" y2="160.0" stroke="#E7ECF3"/><text x="23" y="164.0" text-anchor="end" font-size="10" fill="#9AA6B8">0</text><path d="M30.0,141.9 C39.9,140.4 69.8,132.8 89.7,132.8 C109.6,132.8 129.4,143.4 149.3,141.9 C169.2,140.4 189.1,123.7 209.0,123.7 C228.9,123.7 248.8,141.9 268.7,141.9 C288.6,141.9 308.4,126.8 328.3,123.7 C348.2,120.7 368.1,129.8 388.0,123.7 C407.9,117.7 427.8,104.1 447.7,87.5 C467.6,70.8 487.4,13.4 507.3,24.0 C527.2,34.6 547.1,147.9 567.0,150.9 C586.9,154.0 606.8,43.6 626.7,42.1 C646.6,40.6 666.4,135.8 686.3,141.9 C706.2,147.9 736.1,89.0 746.0,78.4 L746.0,160 L30.0,160 Z" fill="url(#ag)"/><path d="M30.0,141.9 C39.9,140.4 69.8,132.8 89.7,132.8 C109.6,132.8 129.4,143.4 149.3,141.9 C169.2,140.4 189.1,123.7 209.0,123.7 C228.9,123.7 248.8,141.9 268.7,141.9 C288.6,141.9 308.4,126.8 328.3,123.7 C348.2,120.7 368.1,129.8 388.0,123.7 C407.9,117.7 427.8,104.1 447.7,87.5 C467.6,70.8 487.4,13.4 507.3,24.0 C527.2,34.6 547.1,147.9 567.0,150.9 C586.9,154.0 606.8,43.6 626.7,42.1 C646.6,40.6 666.4,135.8 686.3,141.9 C706.2,147.9 736.1,89.0 746.0,78.4" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/><circle cx="30.0" cy="141.9" r="3.2" fill="#fff" stroke="#2563EB" stroke-width="1.8"/><text x="30.0" y="130.9" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">2</text><text x="28.0" y="176" text-anchor="start" font-size="10.5" fill="#7A8798"></text><circle cx="89.7" cy="132.8" r="3.2" fill="#fff" stroke="#2563EB" stroke-width="1.8"/><text x="89.7" y="121.8" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">3</text><text x="89.7" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="149.3" cy="141.9" r="3.2" fill="#fff" stroke="#2563EB" stroke-width="1.8"/><text x="149.3" y="130.9" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">2</text><text x="149.3" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="209.0" cy="123.7" r="3.2" fill="#fff" stroke="#2563EB" stroke-width="1.8"/><text x="209.0" y="112.7" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">4</text><text x="209.0" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="268.7" cy="141.9" r="3.2" fill="#fff" stroke="#2563EB" stroke-width="1.8"/><text x="268.7" y="130.9" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">2</text><text x="268.7" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="328.3" cy="123.7" r="3.2" fill="#fff" stroke="#2563EB" stroke-width="1.8"/><text x="328.3" y="112.7" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">4</text><text x="328.3" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="388.0" cy="123.7" r="3.2" fill="#fff" stroke="#2563EB" stroke-width="1.8"/><text x="388.0" y="112.7" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">4</text><text x="388.0" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="447.7" cy="87.5" r="3.2" fill="#fff" stroke="#2563EB" stroke-width="1.8"/><text x="447.7" y="76.5" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">8</text><text x="447.7" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="507.3" cy="24.0" r="3.2" fill="#fff" stroke="#2563EB" stroke-width="1.8"/><text x="507.3" y="13.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">15</text><text x="507.3" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="567.0" cy="150.9" r="3.2" fill="#fff" stroke="#2563EB" stroke-width="1.8"/><text x="567.0" y="139.9" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">1</text><text x="567.0" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="626.7" cy="42.1" r="3.2" fill="#fff" stroke="#2563EB" stroke-width="1.8"/><text x="626.7" y="31.1" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">13</text><text x="626.7" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="686.3" cy="141.9" r="3.2" fill="#fff" stroke="#2563EB" stroke-width="1.8"/><text x="686.3" y="130.9" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">2</text><text x="686.3" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="746.0" cy="78.4" r="3.2" fill="#fff" stroke="#2563EB" stroke-width="1.8"/><text x="746.0" y="67.4" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">9</text><text x="748.0" y="176" text-anchor="end" font-size="10.5" fill="#7A8798"></text></svg>
+      <div class="mini">另有 3 笔历史购买时间记录（转移/换课带入）不列入节奏图。</div>
+    </div>
+    <div>
+      <div class="sub-t">班型构成</div>
+      <table><tr><th>班型</th><th class="r">报名</th><th class="r">占比</th><th class="r">退费</th></tr>
+      <tr><td>正价班</td><td class="r b">42</td><td class="r">58.3%</td><td class="r "></td></tr><tr><td>学生专享班</td><td class="r b">30</td><td class="r">41.7%</td><td class="r "></td></tr>
+      <tr><td><b>合计</b></td><td class="r b">72</td><td class="r b">100%</td><td class="r b">6</td></tr></table>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:16px"><div><div><div class="sub-t">加微状态</div><div style="display:flex;justify-content:center;padding:4px 0"><svg viewBox="0 0 128 128" width="128" height="128" xmlns="http://www.w3.org/2000/svg" role="img"><circle cx="64.0" cy="64.0" r="48" fill="none" stroke="#EEF2F7" stroke-width="12"/><circle cx="64.0" cy="64.0" r="48" fill="none" stroke="#2563EB" stroke-width="12" stroke-dasharray="297.4 4.2" stroke-linecap="round" transform="rotate(-90 64.0 64.0)"/><text x="64.0" y="66.0" text-anchor="middle" font-size="23" font-weight="700" fill="#0F2540">98.6%</text><text x="64.0" y="83.0" text-anchor="middle" font-size="10.5" fill="#8C99AB">加微完成率</text></svg></div><div class="mini" style="text-align:center">1 人未添加。</div></div></div><div><div><div class="sub-t">学习状态</div><svg viewBox="0 0 330 58" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><text x="62" y="18" text-anchor="end" font-size="12" fill="#0F2540">进行中</text><rect x="72" y="6.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="6.5" width="172.0" height="15" rx="5" fill="#2563EB"/><text x="252.0" y="18" font-size="11" font-weight="600" fill="#0F2540">69人</text><text x="328" y="18" text-anchor="end" font-size="10.5" fill="#93A0B2">95.8%</text><text x="62" y="44" text-anchor="end" font-size="12" fill="#0F2540">已退课</text><rect x="72" y="32.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="32.5" width="7.5" height="15" rx="5" fill="#2563EB"/><text x="87.5" y="44" font-size="11" font-weight="600" fill="#0F2540">3人</text><text x="328" y="44" text-anchor="end" font-size="10.5" fill="#93A0B2">4.2%</text></svg><div class="mini">在读口径以「进行中」计：69 人。</div></div></div><div><div><div class="sub-t">获课途径</div><svg viewBox="0 0 330 110" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><text x="62" y="18" text-anchor="end" font-size="12" fill="#0F2540">购买课程</text><rect x="72" y="6.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="6.5" width="172.0" height="15" rx="5" fill="#7C3AED"/><text x="252.0" y="18" font-size="11" font-weight="600" fill="#0F2540">60人</text><text x="328" y="18" text-anchor="end" font-size="10.5" fill="#93A0B2">83.3%</text><text x="62" y="44" text-anchor="end" font-size="12" fill="#0F2540">代客下单</text><rect x="72" y="32.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="32.5" width="14.3" height="15" rx="5" fill="#7C3AED"/><text x="94.3" y="44" font-size="11" font-weight="600" fill="#0F2540">5人</text><text x="328" y="44" text-anchor="end" font-size="10.5" fill="#93A0B2">6.9%</text><text x="62" y="70" text-anchor="end" font-size="12" fill="#0F2540">手动换课</text><rect x="72" y="58.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="58.5" width="11.5" height="15" rx="5" fill="#7C3AED"/><text x="91.5" y="70" font-size="11" font-weight="600" fill="#0F2540">4人</text><text x="328" y="70" text-anchor="end" font-size="10.5" fill="#93A0B2">5.6%</text><text x="62" y="96" text-anchor="end" font-size="12" fill="#0F2540">转移账号</text><rect x="72" y="84.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="84.5" width="8.6" height="15" rx="5" fill="#7C3AED"/><text x="88.6" y="96" font-size="11" font-weight="600" fill="#0F2540">3人</text><text x="328" y="96" text-anchor="end" font-size="10.5" fill="#93A0B2">4.2%</text></svg></div></div><div><div><div class="sub-t">归属销售 TOP10</div><svg viewBox="0 0 330 266" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><text x="66" y="18" text-anchor="end" font-size="12" fill="#0F2540">未标注</text><rect x="76" y="6.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="6.5" width="168.0" height="15" rx="5" fill="#2563EB"/><text x="252.0" y="18" font-size="11" font-weight="600" fill="#0F2540">8人</text><text x="328" y="18" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="44" text-anchor="end" font-size="12" fill="#0F2540">石丽波</text><rect x="76" y="32.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="32.5" width="147.0" height="15" rx="5" fill="#2563EB"/><text x="231.0" y="44" font-size="11" font-weight="600" fill="#0F2540">7人</text><text x="328" y="44" text-anchor="end" font-size="10.5" fill="#93A0B2">退1</text><text x="66" y="70" text-anchor="end" font-size="12" fill="#0F2540">周丽霞</text><rect x="76" y="58.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="58.5" width="105.0" height="15" rx="5" fill="#2563EB"/><text x="189.0" y="70" font-size="11" font-weight="600" fill="#0F2540">5人</text><text x="328" y="70" text-anchor="end" font-size="10.5" fill="#93A0B2">退1</text><text x="66" y="96" text-anchor="end" font-size="12" fill="#0F2540">和宇超</text><rect x="76" y="84.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="84.5" width="105.0" height="15" rx="5" fill="#2563EB"/><text x="189.0" y="96" font-size="11" font-weight="600" fill="#0F2540">5人</text><text x="328" y="96" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="122" text-anchor="end" font-size="12" fill="#0F2540">李建荣</text><rect x="76" y="110.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="110.5" width="105.0" height="15" rx="5" fill="#2563EB"/><text x="189.0" y="122" font-size="11" font-weight="600" fill="#0F2540">5人</text><text x="328" y="122" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="148" text-anchor="end" font-size="12" fill="#0F2540">田芬</text><rect x="76" y="136.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="136.5" width="105.0" height="15" rx="5" fill="#2563EB"/><text x="189.0" y="148" font-size="11" font-weight="600" fill="#0F2540">5人</text><text x="328" y="148" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="174" text-anchor="end" font-size="12" fill="#0F2540">王杰</text><rect x="76" y="162.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="162.5" width="84.0" height="15" rx="5" fill="#2563EB"/><text x="168.0" y="174" font-size="11" font-weight="600" fill="#0F2540">4人</text><text x="328" y="174" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="200" text-anchor="end" font-size="12" fill="#0F2540">李冰</text><rect x="76" y="188.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="188.5" width="63.0" height="15" rx="5" fill="#2563EB"/><text x="147.0" y="200" font-size="11" font-weight="600" fill="#0F2540">3人</text><text x="328" y="200" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="226" text-anchor="end" font-size="12" fill="#0F2540">岳淑芬</text><rect x="76" y="214.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="214.5" width="63.0" height="15" rx="5" fill="#2563EB"/><text x="147.0" y="226" font-size="11" font-weight="600" fill="#0F2540">3人</text><text x="328" y="226" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="252" text-anchor="end" font-size="12" fill="#0F2540">杨传民</text><rect x="76" y="240.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="240.5" width="63.0" height="15" rx="5" fill="#2563EB"/><text x="147.0" y="252" font-size="11" font-weight="600" fill="#0F2540">3人</text><text x="328" y="252" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text></svg><div class="mini">共 25 名销售，未标注 8 人（11.1%）。</div></div></div></div>
+</div><div class="card">
+  <div class="ct"><span class="no" style="background:#0E9F6E">5</span><h2>1102期 · 李丽霞 专项</h2>
+    <span class="hint">报名 65 · 退费 5 笔（7.7%）</span></div>
+  <div class="grid2">
+    <div>
+      <div class="sub-t">报名节奏</div>
+      <svg viewBox="0 0 760 190" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E9F6E" stop-opacity=".26"/><stop offset="1" stop-color="#0E9F6E" stop-opacity="0"/></linearGradient></defs><line x1="30" y1="24.0" x2="746" y2="24.0" stroke="#E7ECF3"/><text x="23" y="28.0" text-anchor="end" font-size="10" fill="#9AA6B8">24</text><line x1="30" y1="58.0" x2="746" y2="58.0" stroke="#E7ECF3"/><text x="23" y="62.0" text-anchor="end" font-size="10" fill="#9AA6B8">18</text><line x1="30" y1="92.0" x2="746" y2="92.0" stroke="#E7ECF3"/><text x="23" y="96.0" text-anchor="end" font-size="10" fill="#9AA6B8">12</text><line x1="30" y1="126.0" x2="746" y2="126.0" stroke="#E7ECF3"/><text x="23" y="130.0" text-anchor="end" font-size="10" fill="#9AA6B8">6</text><line x1="30" y1="160.0" x2="746" y2="160.0" stroke="#E7ECF3"/><text x="23" y="164.0" text-anchor="end" font-size="10" fill="#9AA6B8">0</text><path d="M30.0,120.3 C59.8,104.3 149.3,27.8 209.0,24.0 C268.7,20.2 328.3,77.8 388.0,97.7 C447.7,117.5 507.3,147.7 567.0,143.0 C626.7,138.3 716.2,81.6 746.0,69.3 L746.0,160 L30.0,160 Z" fill="url(#ag)"/><path d="M30.0,120.3 C59.8,104.3 149.3,27.8 209.0,24.0 C268.7,20.2 328.3,77.8 388.0,97.7 C447.7,117.5 507.3,147.7 567.0,143.0 C626.7,138.3 716.2,81.6 746.0,69.3" fill="none" stroke="#0E9F6E" stroke-width="2.4" stroke-linecap="round"/><circle cx="30.0" cy="120.3" r="3.2" fill="#fff" stroke="#0E9F6E" stroke-width="1.8"/><text x="30.0" y="109.3" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">7</text><text x="28.0" y="176" text-anchor="start" font-size="10.5" fill="#7A8798"></text><circle cx="209.0" cy="24.0" r="3.2" fill="#fff" stroke="#0E9F6E" stroke-width="1.8"/><text x="209.0" y="13.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">24</text><text x="209.0" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="388.0" cy="97.7" r="3.2" fill="#fff" stroke="#0E9F6E" stroke-width="1.8"/><text x="388.0" y="86.7" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">11</text><text x="388.0" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="567.0" cy="143.0" r="3.2" fill="#fff" stroke="#0E9F6E" stroke-width="1.8"/><text x="567.0" y="132.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">3</text><text x="567.0" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="746.0" cy="69.3" r="3.2" fill="#fff" stroke="#0E9F6E" stroke-width="1.8"/><text x="746.0" y="58.3" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">16</text><text x="748.0" y="176" text-anchor="end" font-size="10.5" fill="#7A8798"></text></svg>
+      <div class="mini">另有 4 笔历史购买时间记录（转移/换课带入）不列入节奏图。</div>
+    </div>
+    <div>
+      <div class="sub-t">班型构成</div>
+      <table><tr><th>班型</th><th class="r">报名</th><th class="r">占比</th><th class="r">退费</th></tr>
+      <tr><td>正价班</td><td class="r b">65</td><td class="r">100.0%</td><td class="r "></td></tr>
+      <tr><td><b>合计</b></td><td class="r b">65</td><td class="r b">100%</td><td class="r b">5</td></tr></table>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px"><div><div><div class="sub-t">学习状态</div><svg viewBox="0 0 330 84" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><text x="62" y="18" text-anchor="end" font-size="12" fill="#0F2540">进行中</text><rect x="72" y="6.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="6.5" width="172.0" height="15" rx="5" fill="#0E9F6E"/><text x="252.0" y="18" font-size="11" font-weight="600" fill="#0F2540">62人</text><text x="328" y="18" text-anchor="end" font-size="10.5" fill="#93A0B2">95.4%</text><text x="62" y="44" text-anchor="end" font-size="12" fill="#0F2540">退课中</text><rect x="72" y="32.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="32.5" width="5.5" height="15" rx="5" fill="#0E9F6E"/><text x="85.5" y="44" font-size="11" font-weight="600" fill="#0F2540">2人</text><text x="328" y="44" text-anchor="end" font-size="10.5" fill="#93A0B2">3.1%</text><text x="62" y="70" text-anchor="end" font-size="12" fill="#0F2540">已退课</text><rect x="72" y="58.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="58.5" width="3.0" height="15" rx="5" fill="#0E9F6E"/><text x="83.0" y="70" font-size="11" font-weight="600" fill="#0F2540">1人</text><text x="328" y="70" text-anchor="end" font-size="10.5" fill="#93A0B2">1.5%</text></svg><div class="mini">在读口径以「进行中」计：62 人。</div></div></div><div><div><div class="sub-t">归属销售 TOP10</div><svg viewBox="0 0 330 266" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><text x="66" y="18" text-anchor="end" font-size="12" fill="#0F2540">未标注</text><rect x="76" y="6.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="6.5" width="168.0" height="15" rx="5" fill="#0E9F6E"/><text x="252.0" y="18" font-size="11" font-weight="600" fill="#0F2540">23人</text><text x="328" y="18" text-anchor="end" font-size="10.5" fill="#93A0B2">退1</text><text x="66" y="44" text-anchor="end" font-size="12" fill="#0F2540">汤力</text><rect x="76" y="32.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="32.5" width="65.7" height="15" rx="5" fill="#0E9F6E"/><text x="149.7" y="44" font-size="11" font-weight="600" fill="#0F2540">9人</text><text x="328" y="44" text-anchor="end" font-size="10.5" fill="#93A0B2">退2</text><text x="66" y="70" text-anchor="end" font-size="12" fill="#0F2540">胡建鹏</text><rect x="76" y="58.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="58.5" width="36.5" height="15" rx="5" fill="#0E9F6E"/><text x="120.5" y="70" font-size="11" font-weight="600" fill="#0F2540">5人</text><text x="328" y="70" text-anchor="end" font-size="10.5" fill="#93A0B2">退1</text><text x="66" y="96" text-anchor="end" font-size="12" fill="#0F2540">袁亮</text><rect x="76" y="84.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="84.5" width="21.9" height="15" rx="5" fill="#0E9F6E"/><text x="105.9" y="96" font-size="11" font-weight="600" fill="#0F2540">3人</text><text x="328" y="96" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="122" text-anchor="end" font-size="12" fill="#0F2540">郭雅莉</text><rect x="76" y="110.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="110.5" width="14.6" height="15" rx="5" fill="#0E9F6E"/><text x="98.6" y="122" font-size="11" font-weight="600" fill="#0F2540">2人</text><text x="328" y="122" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="148" text-anchor="end" font-size="12" fill="#0F2540">林宇</text><rect x="76" y="136.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="136.5" width="14.6" height="15" rx="5" fill="#0E9F6E"/><text x="98.6" y="148" font-size="11" font-weight="600" fill="#0F2540">2人</text><text x="328" y="148" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="174" text-anchor="end" font-size="12" fill="#0F2540">吴一丹</text><rect x="76" y="162.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="162.5" width="14.6" height="15" rx="5" fill="#0E9F6E"/><text x="98.6" y="174" font-size="11" font-weight="600" fill="#0F2540">2人</text><text x="328" y="174" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="200" text-anchor="end" font-size="12" fill="#0F2540">李建荣</text><rect x="76" y="188.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="188.5" width="14.6" height="15" rx="5" fill="#0E9F6E"/><text x="98.6" y="200" font-size="11" font-weight="600" fill="#0F2540">2人</text><text x="328" y="200" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="226" text-anchor="end" font-size="12" fill="#0F2540">和宇超</text><rect x="76" y="214.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="214.5" width="14.6" height="15" rx="5" fill="#0E9F6E"/><text x="98.6" y="226" font-size="11" font-weight="600" fill="#0F2540">2人</text><text x="328" y="226" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="252" text-anchor="end" font-size="12" fill="#0F2540">王杰</text><rect x="76" y="240.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="240.5" width="14.6" height="15" rx="5" fill="#0E9F6E"/><text x="98.6" y="252" font-size="11" font-weight="600" fill="#0F2540">2人</text><text x="328" y="252" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text></svg><div class="mini">共 21 名销售，未标注 23 人（35.4%）。</div></div></div></div>
+</div><div class="card">
+  <div class="ct"><span class="no" style="background:#7C3AED">6</span><h2>1109期 · 张鹏飞 专项</h2>
+    <span class="hint">报名 49 · 退费 2 笔（4.1%）</span></div>
+  <div class="grid2">
+    <div>
+      <div class="sub-t">报名节奏</div>
+      <svg viewBox="0 0 760 190" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C3AED" stop-opacity=".26"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></linearGradient></defs><line x1="30" y1="24.0" x2="746" y2="24.0" stroke="#E7ECF3"/><text x="23" y="28.0" text-anchor="end" font-size="10" fill="#9AA6B8">14</text><line x1="30" y1="58.0" x2="746" y2="58.0" stroke="#E7ECF3"/><text x="23" y="62.0" text-anchor="end" font-size="10" fill="#9AA6B8">10</text><line x1="30" y1="92.0" x2="746" y2="92.0" stroke="#E7ECF3"/><text x="23" y="96.0" text-anchor="end" font-size="10" fill="#9AA6B8">7</text><line x1="30" y1="126.0" x2="746" y2="126.0" stroke="#E7ECF3"/><text x="23" y="130.0" text-anchor="end" font-size="10" fill="#9AA6B8">4</text><line x1="30" y1="160.0" x2="746" y2="160.0" stroke="#E7ECF3"/><text x="23" y="164.0" text-anchor="end" font-size="10" fill="#9AA6B8">0</text><path d="M30.0,82.3 C53.9,90.4 125.5,140.6 173.2,130.9 C220.9,121.1 268.7,33.7 316.4,24.0 C364.1,14.3 411.9,67.7 459.6,72.6 C507.3,77.4 555.1,40.2 602.8,53.1 C650.5,66.1 722.1,134.1 746.0,150.3 L746.0,160 L30.0,160 Z" fill="url(#ag)"/><path d="M30.0,82.3 C53.9,90.4 125.5,140.6 173.2,130.9 C220.9,121.1 268.7,33.7 316.4,24.0 C364.1,14.3 411.9,67.7 459.6,72.6 C507.3,77.4 555.1,40.2 602.8,53.1 C650.5,66.1 722.1,134.1 746.0,150.3" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linecap="round"/><circle cx="30.0" cy="82.3" r="3.2" fill="#fff" stroke="#7C3AED" stroke-width="1.8"/><text x="30.0" y="71.3" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">8</text><text x="28.0" y="176" text-anchor="start" font-size="10.5" fill="#7A8798"></text><circle cx="173.2" cy="130.9" r="3.2" fill="#fff" stroke="#7C3AED" stroke-width="1.8"/><text x="173.2" y="119.9" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">3</text><text x="173.2" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="316.4" cy="24.0" r="3.2" fill="#fff" stroke="#7C3AED" stroke-width="1.8"/><text x="316.4" y="13.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">14</text><text x="316.4" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="459.6" cy="72.6" r="3.2" fill="#fff" stroke="#7C3AED" stroke-width="1.8"/><text x="459.6" y="61.6" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">9</text><text x="459.6" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="602.8" cy="53.1" r="3.2" fill="#fff" stroke="#7C3AED" stroke-width="1.8"/><text x="602.8" y="42.1" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">11</text><text x="602.8" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="746.0" cy="150.3" r="3.2" fill="#fff" stroke="#7C3AED" stroke-width="1.8"/><text x="746.0" y="139.3" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">1</text><text x="748.0" y="176" text-anchor="end" font-size="10.5" fill="#7A8798"></text></svg>
+      <div class="mini">另有 3 笔历史购买时间记录（转移/换课带入）不列入节奏图。</div>
+    </div>
+    <div>
+      <div class="sub-t">班型构成</div>
+      <table><tr><th>班型</th><th class="r">报名</th><th class="r">占比</th><th class="r">退费</th></tr>
+      <tr><td>正价班</td><td class="r b">49</td><td class="r">100.0%</td><td class="r "></td></tr>
+      <tr><td><b>合计</b></td><td class="r b">49</td><td class="r b">100%</td><td class="r b">2</td></tr></table>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:16px"><div><div><div class="sub-t">学习状态</div><svg viewBox="0 0 330 58" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><text x="62" y="18" text-anchor="end" font-size="12" fill="#0F2540">进行中</text><rect x="72" y="6.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="6.5" width="172.0" height="15" rx="5" fill="#7C3AED"/><text x="252.0" y="18" font-size="11" font-weight="600" fill="#0F2540">48人</text><text x="328" y="18" text-anchor="end" font-size="10.5" fill="#93A0B2">98.0%</text><text x="62" y="44" text-anchor="end" font-size="12" fill="#0F2540">已退课</text><rect x="72" y="32.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="32.5" width="3.6" height="15" rx="5" fill="#7C3AED"/><text x="83.6" y="44" font-size="11" font-weight="600" fill="#0F2540">1人</text><text x="328" y="44" text-anchor="end" font-size="10.5" fill="#93A0B2">2.0%</text></svg><div class="mini">在读口径以「进行中」计：48 人。</div></div></div><div><div><div class="sub-t">获课途径</div><svg viewBox="0 0 330 84" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><text x="62" y="18" text-anchor="end" font-size="12" fill="#0F2540">购买课程</text><rect x="72" y="6.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="6.5" width="172.0" height="15" rx="5" fill="#7C3AED"/><text x="252.0" y="18" font-size="11" font-weight="600" fill="#0F2540">45人</text><text x="328" y="18" text-anchor="end" font-size="10.5" fill="#93A0B2">91.8%</text><text x="62" y="44" text-anchor="end" font-size="12" fill="#0F2540">手动换课</text><rect x="72" y="32.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="32.5" width="11.5" height="15" rx="5" fill="#7C3AED"/><text x="91.5" y="44" font-size="11" font-weight="600" fill="#0F2540">3人</text><text x="328" y="44" text-anchor="end" font-size="10.5" fill="#93A0B2">6.1%</text><text x="62" y="70" text-anchor="end" font-size="12" fill="#0F2540">代客下单</text><rect x="72" y="58.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="58.5" width="3.8" height="15" rx="5" fill="#7C3AED"/><text x="83.8" y="70" font-size="11" font-weight="600" fill="#0F2540">1人</text><text x="328" y="70" text-anchor="end" font-size="10.5" fill="#93A0B2">2.0%</text></svg></div></div><div><div><div class="sub-t">归属销售 TOP10</div><svg viewBox="0 0 330 266" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><text x="66" y="18" text-anchor="end" font-size="12" fill="#0F2540">未标注</text><rect x="76" y="6.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="6.5" width="168.0" height="15" rx="5" fill="#7C3AED"/><text x="252.0" y="18" font-size="11" font-weight="600" fill="#0F2540">4人</text><text x="328" y="18" text-anchor="end" font-size="10.5" fill="#93A0B2">退1</text><text x="66" y="44" text-anchor="end" font-size="12" fill="#0F2540">田芬</text><rect x="76" y="32.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="32.5" width="168.0" height="15" rx="5" fill="#7C3AED"/><text x="252.0" y="44" font-size="11" font-weight="600" fill="#0F2540">4人</text><text x="328" y="44" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="70" text-anchor="end" font-size="12" fill="#0F2540">王杰</text><rect x="76" y="58.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="58.5" width="168.0" height="15" rx="5" fill="#7C3AED"/><text x="252.0" y="70" font-size="11" font-weight="600" fill="#0F2540">4人</text><text x="328" y="70" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="96" text-anchor="end" font-size="12" fill="#0F2540">郑晶晶1</text><rect x="76" y="84.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="84.5" width="168.0" height="15" rx="5" fill="#7C3AED"/><text x="252.0" y="96" font-size="11" font-weight="600" fill="#0F2540">4人</text><text x="328" y="96" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="122" text-anchor="end" font-size="12" fill="#0F2540">杨传民</text><rect x="76" y="110.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="110.5" width="126.0" height="15" rx="5" fill="#7C3AED"/><text x="210.0" y="122" font-size="11" font-weight="600" fill="#0F2540">3人</text><text x="328" y="122" text-anchor="end" font-size="10.5" fill="#93A0B2">退1</text><text x="66" y="148" text-anchor="end" font-size="12" fill="#0F2540">郑晶晶</text><rect x="76" y="136.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="136.5" width="126.0" height="15" rx="5" fill="#7C3AED"/><text x="210.0" y="148" font-size="11" font-weight="600" fill="#0F2540">3人</text><text x="328" y="148" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="174" text-anchor="end" font-size="12" fill="#0F2540">李建荣</text><rect x="76" y="162.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="162.5" width="126.0" height="15" rx="5" fill="#7C3AED"/><text x="210.0" y="174" font-size="11" font-weight="600" fill="#0F2540">3人</text><text x="328" y="174" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="200" text-anchor="end" font-size="12" fill="#0F2540">段斐斐</text><rect x="76" y="188.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="188.5" width="126.0" height="15" rx="5" fill="#7C3AED"/><text x="210.0" y="200" font-size="11" font-weight="600" fill="#0F2540">3人</text><text x="328" y="200" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="226" text-anchor="end" font-size="12" fill="#0F2540">王爽</text><rect x="76" y="214.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="214.5" width="126.0" height="15" rx="5" fill="#7C3AED"/><text x="210.0" y="226" font-size="11" font-weight="600" fill="#0F2540">3人</text><text x="328" y="226" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="252" text-anchor="end" font-size="12" fill="#0F2540">魏志</text><rect x="76" y="240.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="240.5" width="126.0" height="15" rx="5" fill="#7C3AED"/><text x="210.0" y="252" font-size="11" font-weight="600" fill="#0F2540">3人</text><text x="328" y="252" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text></svg><div class="mini">共 19 名销售，未标注 4 人（8.2%）。</div></div></div></div>
+</div><div class="card">
+  <div class="ct"><span class="no" style="background:#DB2777">7</span><h2>1116期 · 万家豪 专项</h2>
+    <span class="hint">报名 33 · 退费 6 笔（18.2%）</span></div>
+  <div class="grid2">
+    <div>
+      <div class="sub-t">报名节奏</div>
+      <svg viewBox="0 0 760 190" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DB2777" stop-opacity=".26"/><stop offset="1" stop-color="#DB2777" stop-opacity="0"/></linearGradient></defs><line x1="30" y1="24.0" x2="746" y2="24.0" stroke="#E7ECF3"/><text x="23" y="28.0" text-anchor="end" font-size="10" fill="#9AA6B8">12</text><line x1="30" y1="58.0" x2="746" y2="58.0" stroke="#E7ECF3"/><text x="23" y="62.0" text-anchor="end" font-size="10" fill="#9AA6B8">9</text><line x1="30" y1="92.0" x2="746" y2="92.0" stroke="#E7ECF3"/><text x="23" y="96.0" text-anchor="end" font-size="10" fill="#9AA6B8">6</text><line x1="30" y1="126.0" x2="746" y2="126.0" stroke="#E7ECF3"/><text x="23" y="130.0" text-anchor="end" font-size="10" fill="#9AA6B8">3</text><line x1="30" y1="160.0" x2="746" y2="160.0" stroke="#E7ECF3"/><text x="23" y="164.0" text-anchor="end" font-size="10" fill="#9AA6B8">0</text><path d="M30.0,137.3 C49.9,127.9 109.6,99.6 149.3,80.7 C189.1,61.8 228.9,14.6 268.7,24.0 C308.4,33.4 348.2,127.9 388.0,137.3 C427.8,146.8 467.6,78.8 507.3,80.7 C547.1,82.6 586.9,137.3 626.7,148.7 C666.4,160.0 726.1,148.7 746.0,148.7 L746.0,160 L30.0,160 Z" fill="url(#ag)"/><path d="M30.0,137.3 C49.9,127.9 109.6,99.6 149.3,80.7 C189.1,61.8 228.9,14.6 268.7,24.0 C308.4,33.4 348.2,127.9 388.0,137.3 C427.8,146.8 467.6,78.8 507.3,80.7 C547.1,82.6 586.9,137.3 626.7,148.7 C666.4,160.0 726.1,148.7 746.0,148.7" fill="none" stroke="#DB2777" stroke-width="2.4" stroke-linecap="round"/><circle cx="30.0" cy="137.3" r="3.2" fill="#fff" stroke="#DB2777" stroke-width="1.8"/><text x="30.0" y="126.3" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">2</text><text x="28.0" y="176" text-anchor="start" font-size="10.5" fill="#7A8798"></text><circle cx="149.3" cy="80.7" r="3.2" fill="#fff" stroke="#DB2777" stroke-width="1.8"/><text x="149.3" y="69.7" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">7</text><text x="149.3" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="268.7" cy="24.0" r="3.2" fill="#fff" stroke="#DB2777" stroke-width="1.8"/><text x="268.7" y="13.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">12</text><text x="268.7" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="388.0" cy="137.3" r="3.2" fill="#fff" stroke="#DB2777" stroke-width="1.8"/><text x="388.0" y="126.3" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">2</text><text x="388.0" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="507.3" cy="80.7" r="3.2" fill="#fff" stroke="#DB2777" stroke-width="1.8"/><text x="507.3" y="69.7" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">7</text><text x="507.3" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="626.7" cy="148.7" r="3.2" fill="#fff" stroke="#DB2777" stroke-width="1.8"/><text x="626.7" y="137.7" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">1</text><text x="626.7" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="746.0" cy="148.7" r="3.2" fill="#fff" stroke="#DB2777" stroke-width="1.8"/><text x="746.0" y="137.7" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">1</text><text x="748.0" y="176" text-anchor="end" font-size="10.5" fill="#7A8798"></text></svg>
+      <div class="mini">另有 1 笔历史购买时间记录（转移/换课带入）不列入节奏图。</div>
+    </div>
+    <div>
+      <div class="sub-t">班型构成</div>
+      <table><tr><th>班型</th><th class="r">报名</th><th class="r">占比</th><th class="r">退费</th></tr>
+      <tr><td>正价班</td><td class="r b">33</td><td class="r">100.0%</td><td class="r "></td></tr>
+      <tr><td><b>合计</b></td><td class="r b">33</td><td class="r b">100%</td><td class="r b">6</td></tr></table>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:16px"><div><div><div class="sub-t">加微状态</div><div style="display:flex;justify-content:center;padding:4px 0"><svg viewBox="0 0 128 128" width="128" height="128" xmlns="http://www.w3.org/2000/svg" role="img"><circle cx="64.0" cy="64.0" r="48" fill="none" stroke="#EEF2F7" stroke-width="12"/><circle cx="64.0" cy="64.0" r="48" fill="none" stroke="#DB2777" stroke-width="12" stroke-dasharray="274.2 27.4" stroke-linecap="round" transform="rotate(-90 64.0 64.0)"/><text x="64.0" y="66.0" text-anchor="middle" font-size="23" font-weight="700" fill="#0F2540">90.9%</text><text x="64.0" y="83.0" text-anchor="middle" font-size="10.5" fill="#8C99AB">加微完成率</text></svg></div><div class="mini" style="text-align:center">3 人未添加。</div></div></div><div><div><div class="sub-t">学习状态</div><svg viewBox="0 0 330 58" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><text x="62" y="18" text-anchor="end" font-size="12" fill="#0F2540">进行中</text><rect x="72" y="6.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="6.5" width="172.0" height="15" rx="5" fill="#DB2777"/><text x="252.0" y="18" font-size="11" font-weight="600" fill="#0F2540">27人</text><text x="328" y="18" text-anchor="end" font-size="10.5" fill="#93A0B2">81.8%</text><text x="62" y="44" text-anchor="end" font-size="12" fill="#0F2540">已退课</text><rect x="72" y="32.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="32.5" width="38.2" height="15" rx="5" fill="#DB2777"/><text x="118.2" y="44" font-size="11" font-weight="600" fill="#0F2540">6人</text><text x="328" y="44" text-anchor="end" font-size="10.5" fill="#93A0B2">18.2%</text></svg><div class="mini">在读口径以「进行中」计：27 人。</div></div></div><div><div><div class="sub-t">获课途径</div><svg viewBox="0 0 330 110" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><text x="62" y="18" text-anchor="end" font-size="12" fill="#0F2540">购买课程</text><rect x="72" y="6.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="6.5" width="172.0" height="15" rx="5" fill="#7C3AED"/><text x="252.0" y="18" font-size="11" font-weight="600" fill="#0F2540">30人</text><text x="328" y="18" text-anchor="end" font-size="10.5" fill="#93A0B2">90.9%</text><text x="62" y="44" text-anchor="end" font-size="12" fill="#0F2540">手动换课</text><rect x="72" y="32.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="32.5" width="5.7" height="15" rx="5" fill="#7C3AED"/><text x="85.7" y="44" font-size="11" font-weight="600" fill="#0F2540">1人</text><text x="328" y="44" text-anchor="end" font-size="10.5" fill="#93A0B2">3.0%</text><text x="62" y="70" text-anchor="end" font-size="12" fill="#0F2540">转移账号</text><rect x="72" y="58.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="58.5" width="5.7" height="15" rx="5" fill="#7C3AED"/><text x="85.7" y="70" font-size="11" font-weight="600" fill="#0F2540">1人</text><text x="328" y="70" text-anchor="end" font-size="10.5" fill="#93A0B2">3.0%</text><text x="62" y="96" text-anchor="end" font-size="12" fill="#0F2540">代客下单</text><rect x="72" y="84.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="84.5" width="5.7" height="15" rx="5" fill="#7C3AED"/><text x="85.7" y="96" font-size="11" font-weight="600" fill="#0F2540">1人</text><text x="328" y="96" text-anchor="end" font-size="10.5" fill="#93A0B2">3.0%</text></svg></div></div><div><div><div class="sub-t">归属销售 TOP10</div><svg viewBox="0 0 330 266" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><text x="66" y="18" text-anchor="end" font-size="12" fill="#0F2540">和宇超</text><rect x="76" y="6.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="6.5" width="168.0" height="15" rx="5" fill="#DB2777"/><text x="252.0" y="18" font-size="11" font-weight="600" fill="#0F2540">4人</text><text x="328" y="18" text-anchor="end" font-size="10.5" fill="#93A0B2">退1</text><text x="66" y="44" text-anchor="end" font-size="12" fill="#0F2540">王杰</text><rect x="76" y="32.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="32.5" width="168.0" height="15" rx="5" fill="#DB2777"/><text x="252.0" y="44" font-size="11" font-weight="600" fill="#0F2540">4人</text><text x="328" y="44" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="70" text-anchor="end" font-size="12" fill="#0F2540">田芬（新）</text><rect x="76" y="58.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="58.5" width="126.0" height="15" rx="5" fill="#DB2777"/><text x="210.0" y="70" font-size="11" font-weight="600" fill="#0F2540">3人</text><text x="328" y="70" text-anchor="end" font-size="10.5" fill="#93A0B2">退1</text><text x="66" y="96" text-anchor="end" font-size="12" fill="#0F2540">未标注</text><rect x="76" y="84.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="84.5" width="126.0" height="15" rx="5" fill="#DB2777"/><text x="210.0" y="96" font-size="11" font-weight="600" fill="#0F2540">3人</text><text x="328" y="96" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="122" text-anchor="end" font-size="12" fill="#0F2540">徐逸帆</text><rect x="76" y="110.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="110.5" width="126.0" height="15" rx="5" fill="#DB2777"/><text x="210.0" y="122" font-size="11" font-weight="600" fill="#0F2540">3人</text><text x="328" y="122" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="148" text-anchor="end" font-size="12" fill="#0F2540">王新宁</text><rect x="76" y="136.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="136.5" width="84.0" height="15" rx="5" fill="#DB2777"/><text x="168.0" y="148" font-size="11" font-weight="600" fill="#0F2540">2人</text><text x="328" y="148" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="174" text-anchor="end" font-size="12" fill="#0F2540">李超</text><rect x="76" y="162.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="162.5" width="84.0" height="15" rx="5" fill="#DB2777"/><text x="168.0" y="174" font-size="11" font-weight="600" fill="#0F2540">2人</text><text x="328" y="174" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="200" text-anchor="end" font-size="12" fill="#0F2540">朱少华</text><rect x="76" y="188.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="188.5" width="42.0" height="15" rx="5" fill="#DB2777"/><text x="126.0" y="200" font-size="11" font-weight="600" fill="#0F2540">1人</text><text x="328" y="200" text-anchor="end" font-size="10.5" fill="#93A0B2">退1</text><text x="66" y="226" text-anchor="end" font-size="12" fill="#0F2540">林宇（新）</text><rect x="76" y="214.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="214.5" width="42.0" height="15" rx="5" fill="#DB2777"/><text x="126.0" y="226" font-size="11" font-weight="600" fill="#0F2540">1人</text><text x="328" y="226" text-anchor="end" font-size="10.5" fill="#93A0B2">退1</text><text x="66" y="252" text-anchor="end" font-size="12" fill="#0F2540">吴越</text><rect x="76" y="240.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="240.5" width="42.0" height="15" rx="5" fill="#DB2777"/><text x="126.0" y="252" font-size="11" font-weight="600" fill="#0F2540">1人</text><text x="328" y="252" text-anchor="end" font-size="10.5" fill="#93A0B2">退1</text></svg><div class="mini">共 19 名销售，未标注 3 人（9.1%）。</div></div></div></div>
+</div><div class="card">
+  <div class="ct"><span class="no" style="background:#D97706">8</span><h2>1123期 · 古柏 专项</h2>
+    <span class="hint">报名 37 · 退费 4 笔（10.8%）</span></div>
+  <div class="grid2">
+    <div>
+      <div class="sub-t">报名节奏</div>
+      <svg viewBox="0 0 760 190" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D97706" stop-opacity=".26"/><stop offset="1" stop-color="#D97706" stop-opacity="0"/></linearGradient></defs><line x1="30" y1="24.0" x2="746" y2="24.0" stroke="#E7ECF3"/><text x="23" y="28.0" text-anchor="end" font-size="10" fill="#9AA6B8">11</text><line x1="30" y1="58.0" x2="746" y2="58.0" stroke="#E7ECF3"/><text x="23" y="62.0" text-anchor="end" font-size="10" fill="#9AA6B8">8</text><line x1="30" y1="92.0" x2="746" y2="92.0" stroke="#E7ECF3"/><text x="23" y="96.0" text-anchor="end" font-size="10" fill="#9AA6B8">6</text><line x1="30" y1="126.0" x2="746" y2="126.0" stroke="#E7ECF3"/><text x="23" y="130.0" text-anchor="end" font-size="10" fill="#9AA6B8">3</text><line x1="30" y1="160.0" x2="746" y2="160.0" stroke="#E7ECF3"/><text x="23" y="164.0" text-anchor="end" font-size="10" fill="#9AA6B8">0</text><path d="M30.0,73.5 C53.9,77.6 125.5,87.9 173.2,98.2 C220.9,108.5 268.7,141.5 316.4,135.3 C364.1,129.1 411.9,79.6 459.6,61.1 C507.3,42.5 555.1,9.6 602.8,24.0 C650.5,38.4 722.1,127.0 746.0,147.6 L746.0,160 L30.0,160 Z" fill="url(#ag)"/><path d="M30.0,73.5 C53.9,77.6 125.5,87.9 173.2,98.2 C220.9,108.5 268.7,141.5 316.4,135.3 C364.1,129.1 411.9,79.6 459.6,61.1 C507.3,42.5 555.1,9.6 602.8,24.0 C650.5,38.4 722.1,127.0 746.0,147.6" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/><circle cx="30.0" cy="73.5" r="3.2" fill="#fff" stroke="#D97706" stroke-width="1.8"/><text x="30.0" y="62.5" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">7</text><text x="28.0" y="176" text-anchor="start" font-size="10.5" fill="#7A8798"></text><circle cx="173.2" cy="98.2" r="3.2" fill="#fff" stroke="#D97706" stroke-width="1.8"/><text x="173.2" y="87.2" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">5</text><text x="173.2" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="316.4" cy="135.3" r="3.2" fill="#fff" stroke="#D97706" stroke-width="1.8"/><text x="316.4" y="124.3" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">2</text><text x="316.4" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="459.6" cy="61.1" r="3.2" fill="#fff" stroke="#D97706" stroke-width="1.8"/><text x="459.6" y="50.1" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">8</text><text x="459.6" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="602.8" cy="24.0" r="3.2" fill="#fff" stroke="#D97706" stroke-width="1.8"/><text x="602.8" y="13.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">11</text><text x="602.8" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="746.0" cy="147.6" r="3.2" fill="#fff" stroke="#D97706" stroke-width="1.8"/><text x="746.0" y="136.6" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">1</text><text x="748.0" y="176" text-anchor="end" font-size="10.5" fill="#7A8798"></text></svg>
+      <div class="mini">另有 3 笔历史购买时间记录（转移/换课带入）不列入节奏图。</div>
+    </div>
+    <div>
+      <div class="sub-t">班型构成</div>
+      <table><tr><th>班型</th><th class="r">报名</th><th class="r">占比</th><th class="r">退费</th></tr>
+      <tr><td>正价班</td><td class="r b">37</td><td class="r">100.0%</td><td class="r "></td></tr>
+      <tr><td><b>合计</b></td><td class="r b">37</td><td class="r b">100%</td><td class="r b">4</td></tr></table>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:16px"><div><div><div class="sub-t">加微状态</div><div style="display:flex;justify-content:center;padding:4px 0"><svg viewBox="0 0 128 128" width="128" height="128" xmlns="http://www.w3.org/2000/svg" role="img"><circle cx="64.0" cy="64.0" r="48" fill="none" stroke="#EEF2F7" stroke-width="12"/><circle cx="64.0" cy="64.0" r="48" fill="none" stroke="#D97706" stroke-width="12" stroke-dasharray="277.1 24.5" stroke-linecap="round" transform="rotate(-90 64.0 64.0)"/><text x="64.0" y="66.0" text-anchor="middle" font-size="23" font-weight="700" fill="#0F2540">91.9%</text><text x="64.0" y="83.0" text-anchor="middle" font-size="10.5" fill="#8C99AB">加微完成率</text></svg></div><div class="mini" style="text-align:center">3 人未添加。</div></div></div><div><div><div class="sub-t">学习状态</div><svg viewBox="0 0 330 58" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><text x="62" y="18" text-anchor="end" font-size="12" fill="#0F2540">进行中</text><rect x="72" y="6.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="6.5" width="172.0" height="15" rx="5" fill="#D97706"/><text x="252.0" y="18" font-size="11" font-weight="600" fill="#0F2540">33人</text><text x="328" y="18" text-anchor="end" font-size="10.5" fill="#93A0B2">89.2%</text><text x="62" y="44" text-anchor="end" font-size="12" fill="#0F2540">已退课</text><rect x="72" y="32.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="32.5" width="20.8" height="15" rx="5" fill="#D97706"/><text x="100.8" y="44" font-size="11" font-weight="600" fill="#0F2540">4人</text><text x="328" y="44" text-anchor="end" font-size="10.5" fill="#93A0B2">10.8%</text></svg><div class="mini">在读口径以「进行中」计：33 人。</div></div></div><div><div><div class="sub-t">获课途径</div><svg viewBox="0 0 330 84" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><text x="62" y="18" text-anchor="end" font-size="12" fill="#0F2540">购买课程</text><rect x="72" y="6.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="6.5" width="172.0" height="15" rx="5" fill="#7C3AED"/><text x="252.0" y="18" font-size="11" font-weight="600" fill="#0F2540">20人</text><text x="328" y="18" text-anchor="end" font-size="10.5" fill="#93A0B2">54.1%</text><text x="62" y="44" text-anchor="end" font-size="12" fill="#0F2540">手动换课</text><rect x="72" y="32.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="32.5" width="137.6" height="15" rx="5" fill="#7C3AED"/><text x="217.6" y="44" font-size="11" font-weight="600" fill="#0F2540">16人</text><text x="328" y="44" text-anchor="end" font-size="10.5" fill="#93A0B2">43.2%</text><text x="62" y="70" text-anchor="end" font-size="12" fill="#0F2540">转移账号</text><rect x="72" y="58.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="58.5" width="8.6" height="15" rx="5" fill="#7C3AED"/><text x="88.6" y="70" font-size="11" font-weight="600" fill="#0F2540">1人</text><text x="328" y="70" text-anchor="end" font-size="10.5" fill="#93A0B2">2.7%</text></svg></div></div><div><div><div class="sub-t">归属销售 TOP10</div><svg viewBox="0 0 330 266" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><text x="66" y="18" text-anchor="end" font-size="12" fill="#0F2540">未标注</text><rect x="76" y="6.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="6.5" width="168.0" height="15" rx="5" fill="#D97706"/><text x="252.0" y="18" font-size="11" font-weight="600" fill="#0F2540">15人</text><text x="328" y="18" text-anchor="end" font-size="10.5" fill="#93A0B2">退3</text><text x="66" y="44" text-anchor="end" font-size="12" fill="#0F2540">姚成华</text><rect x="76" y="32.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="32.5" width="44.8" height="15" rx="5" fill="#D97706"/><text x="128.8" y="44" font-size="11" font-weight="600" fill="#0F2540">4人</text><text x="328" y="44" text-anchor="end" font-size="10.5" fill="#93A0B2">退1</text><text x="66" y="70" text-anchor="end" font-size="12" fill="#0F2540">田芬01</text><rect x="76" y="58.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="58.5" width="33.6" height="15" rx="5" fill="#D97706"/><text x="117.6" y="70" font-size="11" font-weight="600" fill="#0F2540">3人</text><text x="328" y="70" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="96" text-anchor="end" font-size="12" fill="#0F2540">徐逸帆</text><rect x="76" y="84.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="84.5" width="22.4" height="15" rx="5" fill="#D97706"/><text x="106.4" y="96" font-size="11" font-weight="600" fill="#0F2540">2人</text><text x="328" y="96" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="122" text-anchor="end" font-size="12" fill="#0F2540">李锦哲</text><rect x="76" y="110.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="110.5" width="11.2" height="15" rx="5" fill="#D97706"/><text x="95.2" y="122" font-size="11" font-weight="600" fill="#0F2540">1人</text><text x="328" y="122" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="148" text-anchor="end" font-size="12" fill="#0F2540">张立群</text><rect x="76" y="136.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="136.5" width="11.2" height="15" rx="5" fill="#D97706"/><text x="95.2" y="148" font-size="11" font-weight="600" fill="#0F2540">1人</text><text x="328" y="148" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="174" text-anchor="end" font-size="12" fill="#0F2540">金汐玥09</text><rect x="76" y="162.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="162.5" width="11.2" height="15" rx="5" fill="#D97706"/><text x="95.2" y="174" font-size="11" font-weight="600" fill="#0F2540">1人</text><text x="328" y="174" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="200" text-anchor="end" font-size="12" fill="#0F2540">李佳芮</text><rect x="76" y="188.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="188.5" width="11.2" height="15" rx="5" fill="#D97706"/><text x="95.2" y="200" font-size="11" font-weight="600" fill="#0F2540">1人</text><text x="328" y="200" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="226" text-anchor="end" font-size="12" fill="#0F2540">李建荣</text><rect x="76" y="214.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="214.5" width="11.2" height="15" rx="5" fill="#D97706"/><text x="95.2" y="226" font-size="11" font-weight="600" fill="#0F2540">1人</text><text x="328" y="226" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="252" text-anchor="end" font-size="12" fill="#0F2540">王楠</text><rect x="76" y="240.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="240.5" width="11.2" height="15" rx="5" fill="#D97706"/><text x="95.2" y="252" font-size="11" font-weight="600" fill="#0F2540">1人</text><text x="328" y="252" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text></svg><div class="mini">共 17 名销售，未标注 15 人（40.5%）。</div></div></div></div>
+</div><div class="card">
+  <div class="ct"><span class="no" style="background:#0891B2">9</span><h2>1130期 · 王思娅 专项</h2>
+    <span class="hint">报名 61 · 退费 2 笔（3.3%）</span></div>
+  <div class="grid2">
+    <div>
+      <div class="sub-t">报名节奏</div>
+      <svg viewBox="0 0 760 190" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0891B2" stop-opacity=".26"/><stop offset="1" stop-color="#0891B2" stop-opacity="0"/></linearGradient></defs><line x1="30" y1="24.0" x2="746" y2="24.0" stroke="#E7ECF3"/><text x="23" y="28.0" text-anchor="end" font-size="10" fill="#9AA6B8">34</text><line x1="30" y1="58.0" x2="746" y2="58.0" stroke="#E7ECF3"/><text x="23" y="62.0" text-anchor="end" font-size="10" fill="#9AA6B8">26</text><line x1="30" y1="92.0" x2="746" y2="92.0" stroke="#E7ECF3"/><text x="23" y="96.0" text-anchor="end" font-size="10" fill="#9AA6B8">17</text><line x1="30" y1="126.0" x2="746" y2="126.0" stroke="#E7ECF3"/><text x="23" y="130.0" text-anchor="end" font-size="10" fill="#9AA6B8">8</text><line x1="30" y1="160.0" x2="746" y2="160.0" stroke="#E7ECF3"/><text x="23" y="164.0" text-anchor="end" font-size="10" fill="#9AA6B8">0</text><path d="M30.0,156.0 C59.8,134.0 149.3,35.3 209.0,24.0 C268.7,12.7 328.3,69.3 388.0,88.0 C447.7,106.7 507.3,124.7 567.0,136.0 C626.7,147.3 716.2,152.7 746.0,156.0 L746.0,160 L30.0,160 Z" fill="url(#ag)"/><path d="M30.0,156.0 C59.8,134.0 149.3,35.3 209.0,24.0 C268.7,12.7 328.3,69.3 388.0,88.0 C447.7,106.7 507.3,124.7 567.0,136.0 C626.7,147.3 716.2,152.7 746.0,156.0" fill="none" stroke="#0891B2" stroke-width="2.4" stroke-linecap="round"/><circle cx="30.0" cy="156.0" r="3.2" fill="#fff" stroke="#0891B2" stroke-width="1.8"/><text x="30.0" y="145.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">1</text><text x="28.0" y="176" text-anchor="start" font-size="10.5" fill="#7A8798"></text><circle cx="209.0" cy="24.0" r="3.2" fill="#fff" stroke="#0891B2" stroke-width="1.8"/><text x="209.0" y="13.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">34</text><text x="209.0" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="388.0" cy="88.0" r="3.2" fill="#fff" stroke="#0891B2" stroke-width="1.8"/><text x="388.0" y="77.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">18</text><text x="388.0" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="567.0" cy="136.0" r="3.2" fill="#fff" stroke="#0891B2" stroke-width="1.8"/><text x="567.0" y="125.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">6</text><text x="567.0" y="176" text-anchor="middle" font-size="10.5" fill="#7A8798"></text><circle cx="746.0" cy="156.0" r="3.2" fill="#fff" stroke="#0891B2" stroke-width="1.8"/><text x="746.0" y="145.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2540">1</text><text x="748.0" y="176" text-anchor="end" font-size="10.5" fill="#7A8798"></text></svg>
+      <div class="mini">另有 1 笔历史购买时间记录（转移/换课带入）不列入节奏图。</div>
+    </div>
+    <div>
+      <div class="sub-t">班型构成</div>
+      <table><tr><th>班型</th><th class="r">报名</th><th class="r">占比</th><th class="r">退费</th></tr>
+      <tr><td>正价班</td><td class="r b">61</td><td class="r">100.0%</td><td class="r "></td></tr>
+      <tr><td><b>合计</b></td><td class="r b">61</td><td class="r b">100%</td><td class="r b">2</td></tr></table>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:16px"><div><div><div class="sub-t">加微状态</div><div style="display:flex;justify-content:center;padding:4px 0"><svg viewBox="0 0 128 128" width="128" height="128" xmlns="http://www.w3.org/2000/svg" role="img"><circle cx="64.0" cy="64.0" r="48" fill="none" stroke="#EEF2F7" stroke-width="12"/><circle cx="64.0" cy="64.0" r="48" fill="none" stroke="#0891B2" stroke-width="12" stroke-dasharray="296.6 4.9" stroke-linecap="round" transform="rotate(-90 64.0 64.0)"/><text x="64.0" y="66.0" text-anchor="middle" font-size="23" font-weight="700" fill="#0F2540">98.4%</text><text x="64.0" y="83.0" text-anchor="middle" font-size="10.5" fill="#8C99AB">加微完成率</text></svg></div><div class="mini" style="text-align:center">1 人未添加。</div></div></div><div><div><div class="sub-t">学习状态</div><svg viewBox="0 0 330 58" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><text x="62" y="18" text-anchor="end" font-size="12" fill="#0F2540">进行中</text><rect x="72" y="6.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="6.5" width="172.0" height="15" rx="5" fill="#0891B2"/><text x="252.0" y="18" font-size="11" font-weight="600" fill="#0F2540">60人</text><text x="328" y="18" text-anchor="end" font-size="10.5" fill="#93A0B2">98.4%</text><text x="62" y="44" text-anchor="end" font-size="12" fill="#0F2540">已退课</text><rect x="72" y="32.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="32.5" width="3.0" height="15" rx="5" fill="#0891B2"/><text x="83.0" y="44" font-size="11" font-weight="600" fill="#0F2540">1人</text><text x="328" y="44" text-anchor="end" font-size="10.5" fill="#93A0B2">1.6%</text></svg><div class="mini">在读口径以「进行中」计：60 人。</div></div></div><div><div><div class="sub-t">获课途径</div><svg viewBox="0 0 330 110" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><text x="62" y="18" text-anchor="end" font-size="12" fill="#0F2540">购买课程</text><rect x="72" y="6.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="6.5" width="172.0" height="15" rx="5" fill="#7C3AED"/><text x="252.0" y="18" font-size="11" font-weight="600" fill="#0F2540">41人</text><text x="328" y="18" text-anchor="end" font-size="10.5" fill="#93A0B2">67.2%</text><text x="62" y="44" text-anchor="end" font-size="12" fill="#0F2540">手动换课</text><rect x="72" y="32.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="32.5" width="67.1" height="15" rx="5" fill="#7C3AED"/><text x="147.1" y="44" font-size="11" font-weight="600" fill="#0F2540">16人</text><text x="328" y="44" text-anchor="end" font-size="10.5" fill="#93A0B2">26.2%</text><text x="62" y="70" text-anchor="end" font-size="12" fill="#0F2540">代客下单</text><rect x="72" y="58.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="58.5" width="12.6" height="15" rx="5" fill="#7C3AED"/><text x="92.6" y="70" font-size="11" font-weight="600" fill="#0F2540">3人</text><text x="328" y="70" text-anchor="end" font-size="10.5" fill="#93A0B2">4.9%</text><text x="62" y="96" text-anchor="end" font-size="12" fill="#0F2540">转移账号</text><rect x="72" y="84.5" width="172" height="15" rx="5" fill="#F1F4F9"/><rect x="72" y="84.5" width="4.2" height="15" rx="5" fill="#7C3AED"/><text x="84.2" y="96" font-size="11" font-weight="600" fill="#0F2540">1人</text><text x="328" y="96" text-anchor="end" font-size="10.5" fill="#93A0B2">1.6%</text></svg></div></div><div><div><div class="sub-t">归属销售 TOP10</div><svg viewBox="0 0 330 266" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><text x="66" y="18" text-anchor="end" font-size="12" fill="#0F2540">未标注</text><rect x="76" y="6.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="6.5" width="168.0" height="15" rx="5" fill="#0891B2"/><text x="252.0" y="18" font-size="11" font-weight="600" fill="#0F2540">28人</text><text x="328" y="18" text-anchor="end" font-size="10.5" fill="#93A0B2">退1</text><text x="66" y="44" text-anchor="end" font-size="12" fill="#0F2540">王楠</text><rect x="76" y="32.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="32.5" width="24.0" height="15" rx="5" fill="#0891B2"/><text x="108.0" y="44" font-size="11" font-weight="600" fill="#0F2540">4人</text><text x="328" y="44" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="70" text-anchor="end" font-size="12" fill="#0F2540">魏志强</text><rect x="76" y="58.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="58.5" width="18.0" height="15" rx="5" fill="#0891B2"/><text x="102.0" y="70" font-size="11" font-weight="600" fill="#0F2540">3人</text><text x="328" y="70" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="96" text-anchor="end" font-size="12" fill="#0F2540">姚成华</text><rect x="76" y="84.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="84.5" width="18.0" height="15" rx="5" fill="#0891B2"/><text x="102.0" y="96" font-size="11" font-weight="600" fill="#0F2540">3人</text><text x="328" y="96" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="122" text-anchor="end" font-size="12" fill="#0F2540">王新宁</text><rect x="76" y="110.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="110.5" width="12.0" height="15" rx="5" fill="#0891B2"/><text x="96.0" y="122" font-size="11" font-weight="600" fill="#0F2540">2人</text><text x="328" y="122" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="148" text-anchor="end" font-size="12" fill="#0F2540">胥丽明</text><rect x="76" y="136.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="136.5" width="12.0" height="15" rx="5" fill="#0891B2"/><text x="96.0" y="148" font-size="11" font-weight="600" fill="#0F2540">2人</text><text x="328" y="148" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="174" text-anchor="end" font-size="12" fill="#0F2540">何彬源</text><rect x="76" y="162.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="162.5" width="12.0" height="15" rx="5" fill="#0891B2"/><text x="96.0" y="174" font-size="11" font-weight="600" fill="#0F2540">2人</text><text x="328" y="174" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="200" text-anchor="end" font-size="12" fill="#0F2540">徐逸帆</text><rect x="76" y="188.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="188.5" width="12.0" height="15" rx="5" fill="#0891B2"/><text x="96.0" y="200" font-size="11" font-weight="600" fill="#0F2540">2人</text><text x="328" y="200" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="226" text-anchor="end" font-size="12" fill="#0F2540">李泽伟</text><rect x="76" y="214.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="214.5" width="12.0" height="15" rx="5" fill="#0891B2"/><text x="96.0" y="226" font-size="11" font-weight="600" fill="#0F2540">2人</text><text x="328" y="226" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text><text x="66" y="252" text-anchor="end" font-size="12" fill="#0F2540">刘家熹</text><rect x="76" y="240.5" width="168" height="15" rx="5" fill="#F1F4F9"/><rect x="76" y="240.5" width="12.0" height="15" rx="5" fill="#0891B2"/><text x="96.0" y="252" font-size="11" font-weight="600" fill="#0F2540">2人</text><text x="328" y="252" text-anchor="end" font-size="10.5" fill="#93A0B2">退0</text></svg><div class="mini">共 20 名销售，未标注 28 人（45.9%）。</div></div></div></div>
+</div>
+
+<div class="card">
+  <div class="ct"><span class="no">10</span><h2>退费明细</h2><span class="hint">25 笔 · 金额为实际退费金额</span></div>
+  <div class="coh-t" style="color:#2563EB">1026期 · 古柏（6 笔）</div><div class="rf">
+      <div class="rf-h"><span class="rf-n">人生若只如出相见</span>
+        <span class="tag">学生专享班</span><span class="tag g">袁淑</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>10-15 23:10</b></div>
+        <div class="rf-arrow"><span>4.5 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#2563EB)"></i></div>
+        <div class="rf-p"><em>提退</em><b>10-20 11:47</b></div>
+        <div class="rf-amt b">退 1,580<small>（报 ¥1,580）</small></div>
+      </div>
+      <div class="rf-r">助教和学员电话沟通，学员表示家里有点事情不愿意多说，想学习但是没有时间抽不开身，经沟通后先进行退款保留优惠名额后续还想报名</div>
+    </div><div class="rf">
+      <div class="rf-h"><span class="rf-n">九玖月晞</span>
+        <span class="tag">学生专享班</span><span class="tag g">石丽波</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>10-15 21:27</b></div>
+        <div class="rf-arrow"><span>7.6 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#2563EB)"></i></div>
+        <div class="rf-p"><em>提退</em><b>10-23 12:10</b></div>
+        <div class="rf-amt b">退 1,580<small>（报 ¥1,580）</small></div>
+      </div>
+      <div class="rf-r">退婚需要退还彩礼5W 意外情况</div>
+    </div><div class="rf">
+      <div class="rf-h"><span class="rf-n">猫猫山</span>
+        <span class="tag">正价班</span><span class="tag g">欧阳文</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>10-19 21:16</b></div>
+        <div class="rf-arrow"><span>8.5 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#2563EB)"></i></div>
+        <div class="rf-p"><em>提退</em><b>10-28 09:08</b></div>
+        <div class="rf-amt b">退 2,789.8<small>（报 ¥2,980）</small></div>
+      </div>
+      <div class="rf-r">学员发现自己不太适合这个课程 不喜欢养号看小说等操做 时间上也跟不上，对小说没有兴趣，电话挽单给学员讲了养号不光是看小说，无意义的养号等相关内容，操做也是非常简单。提出试学后学员还是拒绝，核算看课金额退费</div>
+    </div><div class="rf">
+      <div class="rf-h"><span class="rf-n">苏小小</span>
+        <span class="tag">正价班</span><span class="tag g">纪淞浩</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>10-23 21:36</b></div>
+        <div class="rf-arrow"><span>3.5 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#2563EB)"></i></div>
+        <div class="rf-p"><em>提退</em><b>10-27 09:49</b></div>
+        <div class="rf-amt b">退 2,854<small>（报 ¥2,980）</small></div>
+      </div>
+      <div class="rf-r">学员经过学习完开营直播和一节导学课学习实操下来，认为自己不适合做这个小说推文，就来养号来说，每天都要刷小说推文视频去养号，真是没耐心去看完视频，尤其是这种解说型视频，因为学员本身对小说就不感兴趣，认为很难坚持做下去，电话挽单中详细讲了后续一些操做流程，学员坚持退费，核算看课金额退费。</div>
+    </div><div class="rf">
+      <div class="rf-h"><span class="rf-n">雄鹰居士</span>
+        <span class="tag">学生专享班</span><span class="tag g">袁淑</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>10-14 14:24</b></div>
+        <div class="rf-arrow"><span>15.3 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#2563EB)"></i></div>
+        <div class="rf-p"><em>提退</em><b>10-29 21:45</b></div>
+        <div class="rf-amt b">退 904.3<small>（报 ¥1,580）</small></div>
+      </div>
+      <div class="rf-r">学员于2026/10/29 21:45提出由于个人愿因不能参加学习，我决定退学，请将本人学费全额退回花呗，第二天上午回复预约电话沟通，下午四点沟通询问详细原因为经济和时间问题，详细给讲了优惠报名政策以及后续变现问题，提出个人原因退费有违约金也可以接受，态度坚决退款</div>
+    </div><div class="rf">
+      <div class="rf-h"><span class="rf-n">哇哦哦</span>
+        <span class="tag">正价班</span><span class="tag g">周丽霞</span><span class="tag warn">⚠ 投诉风险</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>10-23 21:04</b></div>
+        <div class="rf-arrow"><span>9.6 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#2563EB)"></i></div>
+        <div class="rf-p"><em>提退</em><b>11-02 10:26</b></div>
+        <div class="rf-amt b">退 2,353.6<small>（报 ¥2,980）</small></div>
+      </div>
+      <div class="rf-r">学员于2026/10/29 21:45提出想要退费，询问具体原因为课程一周了还一直是重复性内容解答，课程内容太单薄，和购买前宣传不符合，现申请退费。预约晚上七点电话沟通，详细解释为第一周课程本身就是基础剪映知识，第二周开始才是推文的系统教学，每个人的进度不一样，要考虑其他学员的学习进度（新手什么都不会）所以第一周课程为剪映基础教学，学员态度坚决。提出直播卖课的时候不是说了可以退费吗？现在又不可以了？  后放弃挽单，协商退费金额。因以过一周所以要扣看课金额，学员不同意，又讲直播中提到学不会没有收益全额退费，解释过是学完课程没有收益会全额退，学员不认可退费金额，以投诉。</div>
+    </div><div class="coh-t" style="color:#0E9F6E">1102期 · 李丽霞（5 笔）</div><div class="rf">
+      <div class="rf-h"><span class="rf-n">知乎用户艳</span>
+        <span class="tag">正价班</span><span class="tag g">汤力</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>10-27 21:15</b></div>
+        <div class="rf-arrow"><span>0.1 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#0E9F6E)"></i></div>
+        <div class="rf-p"><em>提退</em><b>10-27 22:28</b></div>
+        <div class="rf-amt b">退 2,980<small>（报 ¥2,980）</small></div>
+      </div>
+      <div class="rf-r">学员在接量当天提出退款，退款原因是自己没有工作，目前在家带娃没有收入，我们的课程不能百分百保证有收益，担心学费不能回本。第二天助教与学员电话挽单，给她解释了收益截图的情况，并向学员承诺，已向公司特殊申请，给她免费试学两周，并承诺28天没有变现就全额退款的策略进行挽单。学员不接受，还是坚持退款。</div>
+    </div><div class="rf">
+      <div class="rf-h"><span class="rf-n">星空下的摩天轮</span>
+        <span class="tag">正价班</span><span class="tag g">岳淑芬</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>10-28 21:08</b></div>
+        <div class="rf-arrow"><span>2.6 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#0E9F6E)"></i></div>
+        <div class="rf-p"><em>提退</em><b>10-31 10:36</b></div>
+        <div class="rf-amt b">退 2,980<small>（报 ¥2,980）</small></div>
+      </div>
+      <div class="rf-r">学员购买课程后无主动添加助教老师的企微。助教老师多次向其发送好友邀请都未通过，学员在购课后第四天向销售老师提出退课退费。销售老师致电学员电话一直被拒接，学员发送短信也只是简单的回复了退费原因，自称工作忙没时间学习所以要退费。</div>
+    </div><div class="rf">
+      <div class="rf-h"><span class="rf-n">雾里观月</span>
+        <span class="tag">正价班</span><span class="tag g">胡建鹏</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>10-31 21:10</b></div>
+        <div class="rf-arrow"><span>0.0 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#0E9F6E)"></i></div>
+        <div class="rf-p"><em>提退</em><b>10-31 22:03</b></div>
+        <div class="rf-amt b">退 2,980<small>（报 ¥2,980）</small></div>
+      </div>
+      <div class="rf-r">学员在接量当天提出退费，退费原因是学员老公不同意其花钱学习课程，两人已经吵了一架。考虑可能会因为花钱报名而影响夫妻感情，加上自己没有收入，只能靠丈夫的收入开支。因此学员提出不想上课了，要求退课退款。助教在第二天与学员电话沟通进行电话挽单，向其解释做小说推文的变现周期是非常快速的，也和学员举例往期学员成功的例子和收益。跟学员说明我们的课程报名时可以选择免息分期付款，这样对家庭经济的压力也不大。学员不接受，坚持退款退款。</div>
+    </div><div class="rf">
+      <div class="rf-h"><span class="rf-n">微雨探海棠</span>
+        <span class="tag">正价班</span><span class="tag g">汤力</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>10-27 21:10</b></div>
+        <div class="rf-arrow"><span>22.1 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#0E9F6E)"></i></div>
+        <div class="rf-p"><em>提退</em><b>11-19 00:00</b></div>
+        <div class="rf-amt b">退 1,500.74<small>（报 ¥2,980）</small></div>
+      </div>
+      <div class="rf-r">学员于2026-11-19 10:27:44提出退费，原因最近生病住院，医生说建议少玩手机，因此短期内无法继续学习。助教老师提出为其办理休学，待身体恢复后再安排她到最新班期重新学习，学员已拒绝，坚持退课退款</div>
+    </div><div class="rf">
+      <div class="rf-h"><span class="rf-n">白云念着你</span>
+        <span class="tag">正价班</span><span class="tag g">未标注</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>10-31 21:37</b></div>
+        <div class="rf-arrow"><span>11.1 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#0E9F6E)"></i></div>
+        <div class="rf-p"><em>提退</em><b>11-12 00:00</b></div>
+        <div class="rf-amt b">退 2,130.38<small>（报 ¥2,980）</small></div>
+      </div>
+      <div class="rf-r">学员于2026-11-12提出退费，原因最近期工作时间很忙，没时间继续学习。助教老师提出为其办理休学，待后续时间比较空余后再安排他到最新班期重新学习，并介绍小说推文有很简单的玩法，每天不需要花费太多时间就能获取收益，并发送一些收益截图给学员。但学员已拒绝，坚持退课退款</div>
+    </div><div class="coh-t" style="color:#7C3AED">1109期 · 张鹏飞（2 笔）</div><div class="rf">
+      <div class="rf-h"><span class="rf-n">用户7010691770</span>
+        <span class="tag">正价班</span><span class="tag g">未标注</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>11-06 21:13</b></div>
+        <div class="rf-arrow"><span>0.0 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#7C3AED)"></i></div>
+        <div class="rf-p"><em>提退</em><b>11-06 21:22</b></div>
+        <div class="rf-amt b">退 2,980<small>（报 ¥2,980）</small></div>
+      </div>
+      <div class="rf-r">学员于2026/11/6 21：22提出冲动消费需要退费，约好周一早上电话沟通，同时联系销售老师同步挽单，周一电话沟通了解学员真实退费原因（失业急需用钱交房租），提出试学还是不同意，坚持退款</div>
+    </div><div class="rf">
+      <div class="rf-h"><span class="rf-n">伊凡</span>
+        <span class="tag">正价班</span><span class="tag g">杨传民</span><span class="tag warn">⚠ 投诉风险</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>11-04 21:32</b></div>
+        <div class="rf-arrow"><span>9.6 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#7C3AED)"></i></div>
+        <div class="rf-p"><em>提退</em><b>11-14 12:08</b></div>
+        <div class="rf-amt b">退 2,980<small>（报 ¥2,980）</small></div>
+      </div>
+      <div class="rf-r">学员在开课第6天提出退费，在网上看到差评认为课程虚假宣传，同时收款方不是北京“智者四海”怀疑我们不是知乎官方平台，给到相关证明还是不相信，多次在微信商家投诉</div>
+    </div><div class="coh-t" style="color:#DB2777">1116期 · 万家豪（6 笔）</div><div class="rf">
+      <div class="rf-h"><span class="rf-n">下一题</span>
+        <span class="tag">正价班</span><span class="tag g">和宇超</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>11-10 21:08</b></div>
+        <div class="rf-arrow"><span>0.0 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#DB2777)"></i></div>
+        <div class="rf-p"><em>提退</em><b>11-10 21:25</b></div>
+        <div class="rf-amt b">退 2,980<small>（报 ¥2,980）</small></div>
+      </div>
+      <div class="rf-r">学员觉着回不了本，算了算觉着回本时间太长，小红书搜了说回本需要三年，然后就不想继续学了，挽单后还是要退，然后就说自己没有生活费了，不退就喝西北风了，后来就说自己心理状态不好，发了割腕的图片</div>
+    </div><div class="rf">
+      <div class="rf-h"><span class="rf-n">严客</span>
+        <span class="tag">正价班</span><span class="tag g">吴越</span><span class="tag warn">⚠ 投诉风险</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>11-12 21:11</b></div>
+        <div class="rf-arrow"><span>0.1 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#DB2777)"></i></div>
+        <div class="rf-p"><em>提退</em><b>11-12 22:31</b></div>
+        <div class="rf-amt b">退 2,980<small>（报 ¥2,980）</small></div>
+      </div>
+      <div class="rf-r">学员说家里人不同意报课，要求退款，然后问是因为什么原因也没说，就说没理由就要退，说还没有开始上课，还申请了银行冻结款项，说自己做过客服，流程自己都知道，不退就去各种第三方平台去投诉，还说不退就找小号去公开课骚扰，要求当天5点前就退掉，最后沟通说是因为觉得合同上面的款项对学员不公平。就闪电退了</div>
+    </div><div class="rf">
+      <div class="rf-h"><span class="rf-n">正企通科技服务</span>
+        <span class="tag">正价班</span><span class="tag g">林宇（新）</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>11-14 21:08</b></div>
+        <div class="rf-arrow"><span>0.0 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#DB2777)"></i></div>
+        <div class="rf-p"><em>提退</em><b>11-14 21:59</b></div>
+        <div class="rf-amt b">退 2,980<small>（报 ¥2,980）</small></div>
+      </div>
+      <div class="rf-r">公司出差，没时间学习，打了电话进行沟通，本来公司就有出差安排，但是没有他，然后买完课以后说他也要出差，需要出差一段时间，没时间跟着上课，并且在客户现场也无法学习，要求退款，挽单话术都说了，还是要退，然后拿课程协议挽单也失败，还搞了一个协议合同出来，让提供相关材料</div>
+    </div><div class="rf">
+      <div class="rf-h"><span class="rf-n">solo</span>
+        <span class="tag">正价班</span><span class="tag g">段斐斐</span><span class="tag warn">⚠ 投诉风险</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>11-10 21:07</b></div>
+        <div class="rf-arrow"><span>0.1 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#DB2777)"></i></div>
+        <div class="rf-p"><em>提退</em><b>11-10 22:20</b></div>
+        <div class="rf-amt b">退 2,980<small>（报 ¥2,980）</small></div>
+      </div>
+      <div class="rf-r">没时间学习了，不全额退款说要去12315投诉，说已经在填写信息了
+学员说现在不想弄了，想要过一段时间再弄，并且还说没时间学了，后面就开始挽单，挽单流程都走了还是要退，说的多了就烦了就一直要求退款，后面拿课程协议挽单，学员就说要去12315投诉，还说自己有宣传的录屏，说正在填写投诉信息，坚持要退</div>
+    </div><div class="rf">
+      <div class="rf-h"><span class="rf-n">向日葵</span>
+        <span class="tag">正价班</span><span class="tag g">田芬（新）</span><span class="tag warn">⚠ 投诉风险</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>11-12 23:50</b></div>
+        <div class="rf-arrow"><span>7.4 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#DB2777)"></i></div>
+        <div class="rf-p"><em>提退</em><b>11-20 09:30</b></div>
+        <div class="rf-amt b">退 2,180<small>（报 ¥2,180）</small></div>
+      </div>
+      <div class="rf-r">刚开始学员说的第一句话就是权限开通了没，没开通就给我退款，在这个之前已经给学员发了地址和邀请码了，然后过了一段时间就说不想做了要退款，然后说没时间学，学不会，给学员说了是手把手包教会的，后面就说脑子学不会，不学就一直要求退款，并且刚报课就去向客服申请了退款，后面说需要学28天才能退，学员就进行了12315投诉，并且流程已经在处理中了，就给退了</div>
+    </div><div class="rf">
+      <div class="rf-h"><span class="rf-n">一棵树</span>
+        <span class="tag">正价班</span><span class="tag g">朱少华</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>11-14 21:06</b></div>
+        <div class="rf-arrow"><span>0.8 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#DB2777)"></i></div>
+        <div class="rf-p"><em>提退</em><b>11-15 15:36</b></div>
+        <div class="rf-amt b">退 2,980<small>（报 ¥2,980）</small></div>
+      </div>
+      <div class="rf-r">给学员发了养号文档，学员看完以后就说没办法注册账号，不想上课了，也没备用手机和新手机号，说抖音有自己的内容了，不想做视频号，说想要做小红书，说了只做小红书也是可以的，但是还是要退，就说不想做了，然后后面挽单的时候就已经拒绝沟通了，只想让退费</div>
+    </div><div class="coh-t" style="color:#D97706">1123期 · 古柏（4 笔）</div><div class="rf">
+      <div class="rf-h"><span class="rf-n">yijiadiy</span>
+        <span class="tag">正价班</span><span class="tag g">姚成华</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>11-18 21:50</b></div>
+        <div class="rf-arrow"><span>0.0 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#D97706)"></i></div>
+        <div class="rf-p"><em>提退</em><b>11-18 21:50</b></div>
+        <div class="rf-amt b">退 2,980<small>（报 ¥2,980）</small></div>
+      </div>
+      <div class="rf-r">学员平时工作比较忙，没时间学习，电话沟通提出试学，休学都没有同意，坚持要退</div>
+    </div><div class="rf">
+      <div class="rf-h"><span class="rf-n">小鱼鱼呀</span>
+        <span class="tag">正价班</span><span class="tag g">未标注</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>11-20 21:36</b></div>
+        <div class="rf-arrow"><span>0.0 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#D97706)"></i></div>
+        <div class="rf-p"><em>提退</em><b>11-20 21:55</b></div>
+        <div class="rf-amt b">退 2,980<small>（报 ¥2,980）</small></div>
+      </div>
+      <div class="rf-r">冲动消费，刚加上微信就提出退费，提出试学2周，给自己一个机会，不至于以后后悔，学员坚持要退</div>
+    </div><div class="rf">
+      <div class="rf-h"><span class="rf-n">来日做春风</span>
+        <span class="tag">正价班</span><span class="tag g">未标注</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>11-19 21:37</b></div>
+        <div class="rf-arrow"><span>4.0 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#D97706)"></i></div>
+        <div class="rf-p"><em>提退</em><b>11-23 22:16</b></div>
+        <div class="rf-amt b">退 2,180<small>（报 ¥2,180）</small></div>
+      </div>
+      <div class="rf-r">学员在学习了导学课后，觉得注册账号养号太耗费时间，太麻烦，提出退费，电话沟通，提出试学，以及赛道前景，学员坚持要退</div>
+    </div><div class="rf">
+      <div class="rf-h"><span class="rf-n">迷之柯南</span>
+        <span class="tag">正价班</span><span class="tag g">未标注</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>11-22 21:37</b></div>
+        <div class="rf-arrow"><span>2.0 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#D97706)"></i></div>
+        <div class="rf-p"><em>提退</em><b>11-24 22:44</b></div>
+        <div class="rf-amt b">退 2,980<small>（报 ¥2,980）</small></div>
+      </div>
+      <div class="rf-r">学员刚毕业没有工作，没有收入，需要用钱，加上月底需要考试要复习，没时间用来学习小说推文电话沟通提出可以休学等后面有时间了再去重新安排班级学习，学员坚持要退，不考虑休学</div>
+    </div><div class="coh-t" style="color:#0891B2">1130期 · 王思娅（2 笔）</div><div class="rf">
+      <div class="rf-h"><span class="rf-n">于晓彤</span>
+        <span class="tag">正价班</span><span class="tag g">杨传民</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>11-24 21:08</b></div>
+        <div class="rf-arrow"><span>0.0 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#0891B2)"></i></div>
+        <div class="rf-p"><em>提退</em><b>11-24 22:16</b></div>
+        <div class="rf-amt b">退 2,980<small>（报 ¥2,980）</small></div>
+      </div>
+      <div class="rf-r">学员觉得自己没自信能赚到钱，不想学了，而且最近还遇到骗局，被骗了钱，确实没什么心思学习，交费都是交的很忐忑的，后面电话沟通，鼓励学习，或者延期休学，学员都不考虑，说现在就是不想学了，以后如果想学还是愿意报名的</div>
+    </div><div class="rf">
+      <div class="rf-h"><span class="rf-n">上善若水</span>
+        <span class="tag">正价班</span><span class="tag g">未标注</span></div>
+      <div class="rf-t">
+        <div class="rf-p"><em>报名</em><b>11-24 21:11</b></div>
+        <div class="rf-arrow"><span>0.1 天</span><i style="background:linear-gradient(90deg,#F0B4AE,#0891B2)"></i></div>
+        <div class="rf-p"><em>提退</em><b>11-24 22:44</b></div>
+        <div class="rf-amt b">退 2,380<small>（报 ¥2,380）</small></div>
+      </div>
+      <div class="rf-r">还学着漫剧课，没有时间做其他的，想想还是不报小说推广课了，想先做漫剧，后面电话沟通有漫剧基础，做推文更好，包括也讲了一些推文版式制作比较简单，花费不了很多的时间，前期辛苦一点，多学习一项赚钱技能也是值得的，也沟通了休学的事情，学员还是坚持退费</div>
+    </div>
+</div>
+
+<div class="card">
+  <div class="ct"><span class="no">11</span><h2>关键观察与下一步</h2></div>
+  <div class="find"><ul><li><span><b>1116期 退费率 18.2% 为六期最高</b>（6/33）：5 笔开班前、1 笔开班后，主因「不感兴趣/不合适」3 笔；该期「学习状态-已退课」6 人与明细 6 笔一致，数据可信。</span></li><li><span><b>开班前流失是全期主战场：15/25 笔（60.0%）发生在开营交付之前</b>，属承接期沟通问题而非课程质量；开课前加微清零、接量当天首触话术是唯一直接拦截面。</span></li><li><span><b>提退时点是两种完全不同的流失：</b>12 笔（48%）当天报名当天退，其中 14 笔在 21 点后提出，与成交时段重合——<b>冲动反悔型</b>，止损动作在接量首触与冷静期回访；而 1026期 中位 8.1 天、最快 3.5 天后才退——<b>试错型</b>，对应导学周内容与预期对齐。两类混在一个退费率里会掩盖责任归属。</span></li><li><span><b>⚠ 5 笔以投诉/第三方渠道施压：</b>1026期 哇哦哦（内容质疑/宣传不符）；1109期 伊凡（内容质疑/宣传不符）；1116期 严客（家庭因素）；1116期 solo（不感兴趣/不合适）；1116期 向日葵（不感兴趣/不合适）。其中真正指向「内容/宣传不符」的只有 2 笔，其余是学员把投诉当退费杠杆——这类单子拼的不是课程质量，而是签约时的退费承诺口径（「学不会 / 无收益全额退」类话术），建议统一话术边界与扣费规则后再开课。</span></li><li><span><b>字段缺失导致指标降级：</b>1102期 缺「加微状态、获课途径」；1109期 缺「加微状态」 —— 这些期次对应图表显示「—」，承接质量只能用学习状态近似判断。建议统一订单表模板后再出下期。</span></li><li><span><b>「学习状态-已退课」与退费明细笔数不一致的期次：</b>1026期（进行中 69、已退课 3 vs 明细 6 笔）；1102期（进行中 62、已退课 1 vs 明细 5 笔）；1109期（进行中 48、已退课 1 vs 明细 2 笔）；1130期（进行中 60、已退课 1 vs 明细 2 笔）。两套口径本身不同源（状态为 CRM 快照、明细为人工登记），本看板统一以退费明细为准。</span></li><li><span><b>样本量已达阈值：</b>6 期、25 笔退费，v3 设定的「≥3 期再做横向评估」条件已满足，可开助教/销售维度的横向对比；但单期样本仍小（最少 2 笔），结论以方向为准。</span></li></ul></div>
+</div>
+
+<div class="foot">
+  <h4>口径与说明</h4>
+  <ul>
+    <li>数据来源：飞书《退费专项复盘明细》——退费明细 sheet + 各期次订单 sheet（1026期（古柏）、1102期（李丽霞）、1109期（张鹏飞）、1116期（万家豪）、1123期（古柏）、1130期（王思娅）），截至 2026-12-02 14:30。</li>
+    <li>退费笔数以退费明细 sheet 为准；订单表「学习状态-已退课」为 CRM 快照，与人工登记明细不同源，不一致时以明细为准（见「关键观察」第 4 条）。</li>
+    <li>开班日由期次 code（YYMMDD）推导，如 261130 = 2026-11-30；「开班前/开班后」按提退时间与该日切分。</li>
+    <li>退费金额 = 退费明细「退费金额」列（实际退费金额，含按看课金额核算的部分退）；本批全部已填金额。</li>
+    <li>退费率 = 退费笔数 ÷ 该期订单汇总全部报名学员（含代客下单、转移账号、手动换课，不剔除未分配销售）。</li>
+    <li>报名节奏剔除历史购买时间记录（转移/换课带入，共 15 笔）。</li>
+    <li>中位间隔 = 报名时间 → 提退时间的中位数；在读率 = 学习状态「进行中」占比。</li>
+    <li>提退时点：间隔分档按「提退时间 − 报名时间」天数切；相对开班日 = 提退日期 − 开班日（负数为开班前）。24 小时分布只统计填写了具体时分的 23 笔，仅填日期的记录会被解析成 00:00，已排除。</li>
+    <li>原因分类由脚本按关键词自动归类，人工核对后如有偏差可调整 classify() 规则。</li>
+  </ul>
+</div>
+
+</div></body></html>
